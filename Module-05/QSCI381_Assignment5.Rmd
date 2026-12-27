@@ -1,5 +1,5 @@
 ---
-title: "Q SCI 381 — Assignment 5: Central Limit Theorem & Confidence Intervals for Proportions"
+title: "Q SCI 381 — Assignment 5 (Module 5): Continuous & Normal Distributions"
 author: "YOUR NAME HERE"
 date: "`r Sys.Date()`"
 output:
@@ -13,110 +13,83 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 ```
 
 ## Instructions & Submission
-- **Data files:** Built-in R dataset `faithful`, plus `Hearing_data.csv` and `nationalparks_images.csv` in your UW JupyterHub RStudio `COURSE MATERIALS` directory.
-- **Format:** Knit this document to **PDF** and submit to **Gradescope**. Make sure all code, R output, and plots are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
-- **Rounding:** Follow the rounding instructions in each part and always show the R code used to compute numeric answers.
-- **Total Points:** 92 points (Part A: 38 pts | Part B: 12 pts | Part C: 26 pts | Part D: 14 pts | AI Attribution: 2 pts).
+- **Due:** Tuesday of **Week 6** (11:59 PM) via **Gradescope** (knit to **PDF**).
+- **Data files:** Available in your UW JupyterHub RStudio `COURSE MATERIALS` directory (`AudioVisual.csv`, `Hearing_data.csv`).
+- **Format:** Make sure all code, R output, and plots are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
+- **Total Points:** 50 points (Part A: 22 pts | Part B: 14 pts | Part C: 12 pts | AI Attribution: 2 pts).
 
 ---
 
 ## AI Attribution & Verification Note (2 pts)
-*Per course policy, AI tools are permitted on homework with attribution. In 1–2 sentences below, state which AI tool(s) you used (if any), what you used them for (e.g., debugging R syntax, formatting plots), and how you verified that the statistical methods and answers are correct. If you did not use AI, simply write "No AI tools used."*
+*Per course policy, AI tools are permitted on homework with attribution. In 1–2 sentences below, state which AI tool(s) you used (if any), what you used them for (e.g., debugging R syntax, checking formulas), and how you verified that the statistical methods and answers are correct. If you did not use AI, simply write "No AI tools used."*
 
 **Your Attribution Note:**  
 *[Write your 1–2 sentence note here]*
 
 ---
 
-# Part A: Old Faithful Geyser (Sampling Distributions & CLT) — 38 pts
+# Part A: Auditory vs. Visual Reaction Times (Normal Distribution) — 22 pts
 
-R's built-in `faithful` dataset contains 272 observations of waiting time (`waiting`, in minutes) and eruption duration (`eruptions`, in minutes) for Old Faithful Geyser in Yellowstone National Park. In this part, we treat all 272 observations as our **population**.
+The `AudioVisual.csv` dataset records average reaction times (`ResponseTime`, in ms) for subjects responding to an **auditory** (`"auditory"`) or **visual** (`"visual"`) stimulus.
 
 ```{r part-a-setup}
-data("faithful")
-head(faithful)
+av  <- read.csv("AudioVisual.csv")
+aud <- av[av$Stimulus == "auditory", ]
+vis <- av[av$Stimulus == "visual", ]
+head(av)
 ```
 
 ## Question 1 (6 pts)
-Calculate the population mean ($\mu$) and standard deviation ($\sigma$) of `waiting` and `eruptions` (rounded to 2 decimal places).
+Calculate the **mean** and **standard deviation** of `ResponseTime` (ms) for auditory and visual stimuli (rounded to 1 decimal place). State which stimulus yields faster responses, which yields more consistent responses, and comment on the **practical magnitude** of the difference (in ms).
 
 ```{r q1}
 # Your R code here
 ```
 
 **Summary of results:**  
-- `waiting`: $\mu =$ ___ min, $\sigma =$ ___ min  
-- `eruptions`: $\mu =$ ___ min, $\sigma =$ ___ min
+- Auditory: mean $=$ ___ ms, SD $=$ ___ ms  
+- Visual: mean $=$ ___ ms, SD $=$ ___ ms  
+- Practical interpretation:
 
-## Question 2 (8 pts)
-Create histograms of `waiting` and `eruptions` with clear axis labels (including units) and titles. On each histogram, add vertical lines (`abline(v = ...)`) for the **mean** (red) and **median** (blue), plus a legend.
+## Question 2 (3 pts)
+In track and field, a reaction time under **100 ms** to the starting gun is disqualified as a false start. Assuming auditory reaction times follow a Normal distribution with your Question 1 mean and SD, what proportion of responses would be flagged as a false start (rounded to 3 decimal places)?
 
 ```{r q2}
 # Your R code here
 ```
 
 ## Question 3 (4 pts)
-Describe the distribution shape and key features of `waiting` and `eruptions`. Given these non-normal shapes, under what condition can we apply the **Central Limit Theorem (CLT)** to the sampling distribution of the sample mean $\bar{x}$?
+At the 2004 Olympics, the fastest legal reaction time in the women's 100 m hurdles final was **112 ms**. Under the Normal model for auditory reaction times, what proportion of people react faster than 112 ms **without** committing a false start ($100 \le X < 112$)? Round to 3 decimal places.
 
-**Your Written Answer:**  
-*[Write your answer here]*
-
-## Question 4 (4 pts)
-Set a reproducible random seed (e.g., `set.seed(381)` or your student ID), draw a random sample of size $n = 45$ without replacement from `faithful$waiting`, and compute your sample mean ($\bar{x}$) and sample SD ($s$), rounded to 2 decimal places.
-
-```{r q4}
-set.seed(381) # You may replace 381 with your own seed
-my.sample <- sample(faithful$waiting, size = 45, replace = FALSE)
-# Calculate mean and SD here
+```{r q3}
+# Your R code here
 ```
 
-**Summary of results:**  
-- Sample mean $\bar{x} =$ ___ min, Sample SD $s =$ ___ min
+## Question 4 (6 pts)
+Assuming Normal distributions, calculate the **fastest 10%** (10th percentile) and **slowest 10%** (90th percentile) reaction times for each stimulus type using `qnorm()` (rounded to 1 decimal place).
 
-## Question 5 (6 pts)
-Given $n = 45$ and the population parameters from Question 1, what does the **Central Limit Theorem** tell us about the sampling distribution of $\bar{x}$ for `waiting`? Describe its **shape**, **mean** ($\mu_{\bar{x}}$), and **standard error** ($\sigma_{\bar{x}} = \sigma / \sqrt{n}$), rounded to 3 decimal places.
+```{r q4}
+# Your R code here
+```
+
+| Stimulus | Fastest 10% (10th Percentile, ms) | Slowest 10% (90th Percentile, ms) |
+|---|---:|---:|
+| Auditory | | |
+| Visual | | |
+
+## Question 5 (3 pts)
+Compare your Normal-model 10th percentile for **visual** reaction times (Question 4) to the **empirical** 10th percentile (`quantile(vis$ResponseTime, 0.10)`). Comment on the difference and what it implies about the Normality assumption.
 
 ```{r q5}
 # Your R code here
 ```
 
 **Your Written Answer:**  
-- Shape:  
-- $\mu_{\bar{x}} =$ ___ min, $\sigma_{\bar{x}} =$ ___ min
-
-## Question 6 (3 pts)
-Using the sampling distribution from Question 5, calculate the **$z$-score** of your sample mean from Question 4 and comment on whether your sample mean was typical or unusual.
-
-```{r q6}
-# Your R code here
-```
-
-**Your Written Answer:**  
-*[Write your interpretation here]*
-
-## Question 7 (3 pts)
-Using the sampling distribution parameters from Question 5, calculate the probability of obtaining a sample mean within **$\pm 0.5$ minutes** of your Question 4 sample mean (rounded to 3 decimal places).
-
-```{r q7}
-# Your R code here
-```
-
-**Your Written Answer:**  
-- Probability $=$ ___
-
-## Question 8 (4 pts)
-Using the standard error from Question 5, calculate the **range of sample means** (centered on your Question 4 sample mean) that spans the middle **60%** of the sampling distribution for $n = 45$ (rounded to 2 decimal places).
-
-```{r q8}
-# Your R code here
-```
-
-**Your Written Answer:**  
-- 60% range around $\bar{x}$: [ ___, ___ ] min
+*[Write your comparison here]*
 
 ---
 
-# Part B: Audiology Word Recognition (Normal Approximation to Binomial) — 12 pts
+# Part B: Audiology Word Recognition (Normal Approximation to Binomial) — 14 pts
 
 In `Hearing_data.csv`, 24 subjects listened to $n = 200$ calibrated words (`Nwords`) played over background noise and identified as many as possible (`Correct`).
 
@@ -125,147 +98,84 @@ hearing <- read.csv("Hearing_data.csv")
 head(hearing)
 ```
 
-## Question 9 (2 pts)
+## Question 6 (3 pts)
 Calculate the mean probability across individuals of correctly identifying a word ($\hat{p}$, rounded to 3 decimal places).
 
-```{r q9}
+```{r q6}
 # Your R code here
 ```
 
-**Your Written Answer:**  
-- $\hat{p} =$ ___
-
-## Question 10 (3 pts)
+## Question 7 (3 pts)
 Evaluate the conditions required to apply the **Normal approximation to the Binomial** for a subject's score out of 200 words ($np \ge 5$ and $n(1-p) \ge 5$, or $\ge 10$). Show your R checks and state whether the conditions are met.
 
-```{r q10}
+```{r q7}
 # Your R code here
 ```
 
 **Your Written Answer:**  
 *[State whether conditions are met and why]*
 
-## Question 11 (3 pts)
+## Question 8 (3 pts)
 Calculate the mean ($\mu = np$) and standard deviation ($\sigma = \sqrt{np(1-p)}$) of the Normal approximation for a single subject's score out of 200 words (rounded to 2 decimal places).
 
-```{r q11}
+```{r q8}
 # Your R code here
 ```
 
-**Summary of results:**  
-- $\mu =$ ___ words, $\sigma =$ ___ words
+## Question 9 (5 pts)
+Using the Normal approximation from Question 8 **with continuity corrections**, calculate the expected proportion of individuals scoring between **40 and 60 words (inclusive)**, rounded to 3 decimal places.
 
-## Question 12 (4 pts)
-Using the Normal approximation from Question 11 **with continuity corrections**, calculate the expected proportion of individuals scoring between **40 and 60 words (inclusive)**, rounded to 3 decimal places.
-
-```{r q12}
+```{r q9}
 # Your R code here
 ```
-
-**Your Written Answer:**  
-- $P(40 \le X \le 60) \approx P(39.5 \le Y \le 60.5) =$ ___
 
 ---
 
-# Part C: Washington Wildlife Photography (Confidence Intervals for Proportions) — 26 pts
+# Part C: Critique the AI Analysis — 12 pts
 
-The `nationalparks_images.csv` dataset records Instagram photos taken across the Washington Cascades, noting whether each photo was taken inside a National Park (`NatPark`: `"Y"` or `"N"`, where `"N"` = National Forest) and whether it captured wildlife (`Wildlife`: `1` = yes, `0` = no).
-
-```{r part-c-setup}
-nat.parks <- read.csv("nationalparks_images.csv")
-np_in  <- nat.parks[nat.parks$NatPark == "Y", ]
-np_out <- nat.parks[nat.parks$NatPark == "N", ]
-head(nat.parks)
-```
-
-## Question 13 (6 pts)
-For both **National Parks** (`NatPark == "Y"`) and **National Forests** (`NatPark == "N"`), calculate the sample size ($n$), number of wildlife detections ($x$), and sample proportion ($\hat{p}$, rounded to 3 decimal places).
-
-```{r q13}
-# Your R code here
-```
-
-| Location | Sample Size ($n$) | Wildlife Photos ($x$) | Proportion ($\hat{p}$) |
-|---|---:|---:|---:|
-| National Park (`Y`) | | | |
-| National Forest (`N`) | | | |
-
-## Question 14 (5 pts)
-Check whether both groups meet the conditions to construct a **Normal-approximation confidence interval** for a population proportion ($n\hat{p} \ge 5$ and $n(1-\hat{p}) \ge 5$, plus independence/randomness caveats). Show your R calculations.
-
-```{r q14}
-# Your R code here
-```
-
-**Your Written Answer:**  
-*[State whether conditions are met and note any real-world sampling caveats about Instagram data]*
-
-## Question 15 (12 pts)
-Construct a **90% confidence interval** for the true proportion of wildlife photos in National Parks and separately in National Forests. Report the standard error ($SE$), margin of error ($ME$), and lower/upper bounds (rounded to 3 decimal places).
-
-```{r q15}
-# Your R code here
-```
-
-| Location | $\hat{p}$ | $SE$ | Margin of Error ($ME$) | 90% CI Lower | 90% CI Upper |
-|---|---:|---:|---:|---:|---:|
-| National Park (`Y`) | | | | | |
-| National Forest (`N`) | | | | | |
-
-## Question 16 (3 pts)
-Compare the two 90% confidence intervals and point estimates. Comment on both the **statistical evidence** (do the intervals overlap?) and the **practical/ecological meaning** of the difference in percentage points—could visitor behavior on Instagram also explain part of this gap?
-
-**Your Written Answer:**  
-*[Write your comparison and ecological/sampling interpretation here]*
-
----
-
-# Part D: Critique the AI Analysis — 14 pts
-
-A student asked an AI assistant to compute the **90% confidence interval** for the proportion of wildlife photos inside National Parks (`NatPark == "Y"`) and interpret it. The AI produced:
+A student asked an AI assistant to find (1) the **slowest 10%** threshold for auditory reaction times in `AudioVisual.csv`, and (2) $P(40 \le X \le 60)$ for `Hearing_data.csv` using the Normal approximation. The AI produced:
 
 ```r
 # AI-generated code
-p_np <- mean(np_in$Wildlife)
-n_np <- nrow(np_in)
-se_np <- sqrt(p_np * (1 - p_np) / n_np)
-ci_90_ai <- p_np + c(-1, 1) * qnorm(0.90) * se_np
-ci_90_ai
+slowest_10_ai <- qnorm(0.10, mean = mean(aud$ResponseTime), sd = sd(aud$ResponseTime))
+
+p_h <- mean(hearing$Correct / hearing$Nwords)
+mu_h <- 200 * p_h; sd_h <- sqrt(200 * p_h * (1 - p_h))
+p_40_60_ai <- pnorm(60, mu_h, sd_h) - pnorm(40, mu_h, sd_h)
+c(slowest_10_ai = slowest_10_ai, p_40_60_ai = p_40_60_ai)
 ```
 
 > **AI-Generated Conclusion:**  
-> *"The 90% confidence interval is `ci_90_ai`. This means there is a 90% probability that the true proportion of wildlife photos in Washington National Parks lies inside this specific interval, and 90% of individual Instagram users will photograph wildlife at a rate inside this range."*
+> *"For auditory reaction times, `qnorm(0.10, mean, sd)` gives the cutoff for the slowest 10% of subjects. For the hearing test, `pnorm(60, mu, sd) - pnorm(40, mu, sd)` gives the exact Binomial probability of scoring between 40 and 60 words inclusive, and because the Normal distribution is continuous, $P(X = 50)$ is given by `dnorm(50, mu, sd)`."*
 
-The AI's code runs in R **without an error message**, yet both the code and conclusion contain **three serious statistical flaws**.
-
-## Question 17 (6 pts)
+## Question 10 (6 pts)
 Identify and explain **three distinct statistical flaws** above:
-1. **Critical value ($z^*$) flaw:** Why is `qnorm(0.90)` the **wrong** critical value for a two-sided 90% confidence interval (what confidence level does `qnorm(0.90)` actually correspond to)?
-2. **Confidence interval interpretation flaw:** What is wrong with saying *"there is a 90% probability that the true proportion lies inside this specific interval"* under frequentist inference?
-3. **Parameter vs. individual flaw:** Why is it wrong to claim that *"90% of individual Instagram users"* fall inside a confidence interval for a **population proportion**?
+1. **Quantile direction flaw:** Why does `qnorm(0.10, ...)` give the **fastest** 10% rather than the **slowest** 10%?
+2. **Continuity correction flaw:** Why does `pnorm(60) - pnorm(40)` understate $P(40 \le X \le 60)$ for a discrete count approximated by a continuous Normal curve?
+3. **Continuous probability flaw:** Why is `dnorm(50, mu, sd)` **not** $P(X = 50)$ for a continuous distribution (what is $P(Y = 50)$ for any continuous random variable $Y$)?
 
 **Your Written Answer:**  
 1.  
 2.  
 3.  
 
-## Question 18 (4 pts)
-Write and run the **corrected** R code for the 90% confidence interval of `np_in$Wildlife`, and compare its width to the AI's narrower (incorrect) interval.
+## Question 11 (3 pts)
+Write and run the **corrected** R code for both the slowest 10% auditory threshold and $P(40 \le X \le 60)$ with continuity corrections.
 
-```{r q18}
+```{r q11}
 # Your corrected R code here
 ```
 
-## Question 19 (4 pts)
-Rewrite the AI's conclusion as **2–3 statistically accurate sentences** interpreting the 90% confidence interval for National Park wildlife photos.
+## Question 12 (3 pts)
+Write a **2–3 sentence corrected summary** reporting the accurate slowest-10% cutoff (1 decimal place) and continuity-corrected probability (3 decimal places).
 
 **Your Written Answer:**  
-*[Write your corrected interpretation here]*
+*[Write your corrected summary here]*
 
 ---
 
 ## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
-*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 3):*
-1. Why is the sampling distribution of $\bar{x}$ for Old Faithful `waiting` approximately Normal at $n = 45$, even though the population itself is strongly **bimodal**?
-2. What is the difference between **standard deviation ($s$)** and **standard error ($SE$)**, and what happens to each as sample size $n$ quadruples?
-3. Why does a **90% two-sided CI** use `qnorm(0.95)` ($z^* = 1.645$) instead of `qnorm(0.90)`?
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 2, Week 6):*
+1. Explain the difference between what `pnorm(x, mean, sd)` returns vs. what `qnorm(p, mean, sd)` returns.
+2. Why is $P(X = c) = 0$ for any continuous random variable, and how does a **continuity correction** ($\pm 0.5$) bridge discrete Binomial counts to the continuous Normal curve?
+3. When approximating $\text{Binomial}(n, p)$ with a Normal distribution, what two conditions must hold?

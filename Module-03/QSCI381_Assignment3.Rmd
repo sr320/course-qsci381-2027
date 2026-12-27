@@ -1,5 +1,5 @@
 ---
-title: "Q SCI 381 — Assignment 3: Combinatorics & the Binomial Distribution"
+title: "Q SCI 381 — Assignment 3 (Module 3): Probability, Contingency Tables & Combinatorics"
 author: "YOUR NAME HERE"
 date: "`r Sys.Date()`"
 output:
@@ -13,10 +13,10 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 ```
 
 ## Instructions & Submission
-- **Data file:** Available in your UW JupyterHub RStudio `COURSE MATERIALS` directory (`hermit.csv`).
-- **Format:** Knit this document to **PDF** and submit to **Gradescope**. Make sure all code, R output, and plots are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
-- **Rounding:** Follow the rounding instructions in each part and always show the R code used to compute numeric answers.
-- **Total Points:** 67 points (Part A: 19 pts | Part B: 20 pts | Part C: 12 pts | Part D: 14 pts | AI Attribution: 2 pts).
+- **Due:** Tuesday of **Week 4** (11:59 PM) via **Gradescope** (knit to **PDF**).
+- **Data file:** Available in your UW JupyterHub RStudio `COURSE MATERIALS` directory (`QSCI381Eyes.csv`).
+- **Format:** Make sure all code, R output, and tables are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
+- **Total Points:** 59 points (Part A: 24 pts | Part B: 19 pts | Part C: 14 pts | AI Attribution: 2 pts).
 
 ---
 
@@ -28,250 +28,157 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 
 ---
 
-# Part A: Insect Taxonomy Labels (Permutations & Combinations) — 19 pts
+# Part A: Eye Dominance & Seating Location (Contingency Tables & Probability) — 24 pts
 
-You are working as an insect taxonomist with **11 specimens** whose label tags were mixed up. Each tag records species, order (`Coleoptera`, `Diptera`, `Hymenoptera`, `Lepidoptera`), and year collected:
+The `QSCI381Eyes.csv` dataset records class survey responses on eye dominance (`eye`: `Right`/`Left`) and lecture-hall seating (`side`: `Left`/`Middle`/`Right`, `row`, `morning`).
 
-1. *Dendroctonus pseudotsugae* — Coleoptera — 1998
-2. *Dendroctonus pseudotsugae* — Coleoptera — 1997
-3. *Choristoneura fumiferana* — Lepidoptera — 2001
-4. *Scolytus ventralis* — Coleoptera — 2011
-5. *Medetera aldrichii* — Diptera — 2002
-6. *Medetera aldrichii* — Diptera — 1999
-7. *Coeloides vancouverensis* — Hymenoptera — 2015
-8. *Temnoschiela chlorodia* — Coleoptera — 2001
-9. *Choristoneura biennis* — Lepidoptera — 1996
-10. *Glypta fumiferana* — Hymenoptera — 2007
-11. *Glypta fumiferana* — Hymenoptera — 2005
+```{r part-a-setup}
+eyes <- read.csv("QSCI381Eyes.csv")
+head(eyes)
+```
 
-*(Counts by order: 4 Coleoptera, 2 Diptera, 3 Hymenoptera, 2 Lepidoptera.)* You assign the 11 tags to the 11 specimens completely at random.
-
-## Question 1 (2 pts)
-How many different ways are there of assigning the 11 tags to the 11 specimens?
+## Question 1 (8 pts)
+Construct a contingency table of **eye dominance** (rows: Left, Right) by **seating side** (columns: Left, Middle, Right) including row and column totals (`table()`, `addmargins()`), and transcribe it into the table below.
 
 ```{r q1}
 # Your R code here
 ```
 
-**Your Written Answer:**  
-- Total ways $=$ ___
+| Eye Dominance | Left | Middle | Right | **Row Total** |
+|---|---:|---:|---:|---:|
+| Left | | | | |
+| Right | | | | |
+| **Column Total** | | | | |
 
-## Question 2 (2 pts)
-What is the probability that **all 11 specimens** are labeled with their exact correct tag?
+## Question 2 (8 pts)
+Calculate the empirical probabilities below (rounded to 3 decimal places):
+1. $P(\text{Left-eye dominant})$
+2. $P(\text{Right-eye dominant AND Middle})$
+3. $P(\text{Left-eye dominant} \mid \text{Left side of room})$
+4. $P(\text{Right-eye dominant OR Right side of room})$
 
 ```{r q2}
 # Your R code here
 ```
 
-**Your Written Answer:**  
-- $P(\text{all 11 correct}) =$ ___
+**Summary of results:**  
+1. $P(\text{Left-eye}) =$ ___  
+2. $P(\text{Right-eye} \cap \text{Middle}) =$ ___  
+3. $P(\text{Left-eye} \mid \text{Left-side}) =$ ___  
+4. $P(\text{Right-eye} \cup \text{Right-side}) =$ ___
 
-## Question 3 (3 pts)
-What is the probability that the **first three specimens** are labeled with their exact correct tags?
+## Question 3 (4 pts)
+Using $P(\text{Right-eye})$ and $P(\text{Left-side})$, calculate the **expected** joint probability $P(\text{Right-eye} \cap \text{Left-side})$ **assuming independence** via the Multiplication Rule (rounded to 3 decimal places).
 
 ```{r q3}
 # Your R code here
 ```
 
-**Your Written Answer:**  
-- $P(\text{first 3 correct}) =$ ___
-
 ## Question 4 (4 pts)
-Considering the distinguishable permutations of orders (4 Coleoptera, 2 Diptera, 3 Hymenoptera, 2 Lepidoptera), what is the probability that **every specimen** is assigned a tag showing the **correct order**?
+Calculate the **observed** joint probability $P(\text{Right-eye} \cap \text{Left-side})$ directly from the table (rounded to 3 decimal places), and compare it to Question 3. Do eye dominance and seating side appear approximately independent?
 
 ```{r q4}
 # Your R code here
 ```
 
 **Your Written Answer:**  
-- $P(\text{all orders correct}) =$ ___
+*[Write your comparison here]*
 
-## Question 5 (4 pts)
-Six of the specimens are housed in a display cabinet. You pick 6 of the 11 labels at random to list the cabinet's contents (order of the 6 labels does not matter). What is the probability that you pick the exact 6 tags belonging to the cabinet specimens?
+---
+
+# Part B: Insect Taxonomy Labels (Permutations & Combinations) — 19 pts
+
+You are working as an insect taxonomist with **11 specimens** whose label tags were mixed up. Counts by order: **4 Coleoptera, 2 Diptera, 3 Hymenoptera, 2 Lepidoptera**. You assign the 11 tags to the 11 specimens completely at random.
+
+## Question 5 (2 pts)
+How many different ways are there of assigning the 11 tags to the 11 specimens?
 
 ```{r q5}
 # Your R code here
 ```
 
-**Your Written Answer:**  
-- $P(\text{exact 6 cabinet tags}) =$ ___
-
-## Question 6 (4 pts)
-What is the probability that your random selection of 6 labels contains **all 3 Hymenoptera labels** and any other 3 labels?
+## Question 6 (2 pts)
+What is the probability that **all 11 specimens** are labeled with their exact correct tag?
 
 ```{r q6}
 # Your R code here
 ```
 
-**Your Written Answer:**  
-- $P(\text{all 3 Hymenoptera in selection of 6}) =$ ___
+## Question 7 (3 pts)
+What is the probability that the **first three specimens** are labeled with their exact correct tags?
 
----
-
-# Part B: Daily Exercise Study (Binomial Modeling) — 20 pts
-
-In a health study, 25 participants recorded the number of days over the past three weeks (21 days) on which they exercised for more than one hour:
-
-```{r part-b-setup}
-exdays <- c(14, 9, 17, 11, 17, 12, 13, 12, 7, 5, 18, 6, 14, 12, 17, 13, 16, 20, 1, 15, 7, 2, 4, 21, 8)
+```{r q7}
+# Your R code here
 ```
 
-## Question 7 (4 pts)
-What discrete probability distribution would you use to model the number of exercise days out of 21 for a participant, and why? Clearly define the parameters ($n$ and $p$) in the context of this study, and note one real-world assumption of this model that might be violated in practice.
-
-**Your Written Answer:**  
-*[Write your answer here]*
-
-## Question 8 (2 pts)
-Calculate the sample **mean** and **variance** of `exdays` (rounded to 2 decimal places).
+## Question 8 (4 pts)
+Considering the distinguishable permutations of orders (4 Coleoptera, 2 Diptera, 3 Hymenoptera, 2 Lepidoptera), what is the probability that **every specimen** is assigned a tag showing the **correct order**?
 
 ```{r q8}
 # Your R code here
 ```
 
-**Summary of results:**  
-- Mean $=$ ___ days, Variance $=$ ___ $\text{days}^2$
-
-## Question 9 (2 pts)
-Using your sample mean from Question 8, calculate the estimated mean daily probability of exercising, $\hat{p}$ (rounded to 3 decimal places).
+## Question 9 (4 pts)
+Six of the specimens are housed in a display cabinet. You pick 6 of the 11 labels at random to list the cabinet's contents (order does not matter). What is the probability that you pick the exact 6 tags belonging to the cabinet specimens?
 
 ```{r q9}
 # Your R code here
 ```
 
-**Your Written Answer:**  
-- $\hat{p} =$ ___
-
 ## Question 10 (4 pts)
-Using $\hat{p}$ from Question 9, calculate the expected number of exercise days per **week** (7 days) and per **month** (30 days), rounded to 2 decimal places.
+What is the probability that your random selection of 6 labels contains **all 3 Hymenoptera labels** and any other 3 labels?
 
 ```{r q10}
 # Your R code here
 ```
 
-**Summary of results:**  
-- Expected days per week (7 days) $=$ ___  
-- Expected days per month (30 days) $=$ ___
-
-## Question 11 (4 pts)
-Using the Binomial model with $\hat{p}$ from Question 9, calculate the probability that an individual exercises on **exactly 5 days** in a 14-day period (rounded to 3 decimal places).
-
-```{r q11}
-# Your R code here
-```
-
-**Your Written Answer:**  
-- $P(X = 5 \text{ in } 14 \text{ days}) =$ ___
-
-## Question 12 (4 pts)
-Calculate the probability that an individual exercises on **fewer than 11 days** ($X < 11$) in a 14-day period (rounded to 3 decimal places). Show your R code (`pbinom()` or `sum(dbinom())`).
-
-```{r q12}
-# Your R code here
-```
-
-**Your Written Answer:**  
-- $P(X < 11 \text{ in } 14 \text{ days}) =$ ___
-
 ---
 
-# Part C: Hermit Crabs & Water pH — 12 pts
+# Part C: Critique the AI Analysis — 14 pts
 
-The `hermit.csv` dataset records whether individual hermit crabs had a shell (`Shell`: `"yes"`, `"no"`), their `Gender`, and water `pH`.
-
-```{r part-c-setup}
-hermit <- read.csv("hermit.csv", header = TRUE)
-head(hermit)
-table(hermit$pH)
-```
-
-## Question 13 (4 pts)
-Calculate the empirical probability of having a shell for hermit crabs in **basic water (`pH > 7`)** and in **acidic water (`pH < 7`)**, irrespective of gender (rounded to 3 decimal places). *(Note: exclude neutral `pH == 7` when subsetting strictly `< 7` and `> 7`.)*
-
-```{r q13}
-# Your R code here
-```
-
-**Summary of results:**  
-- Basic water (`pH > 7`): $\hat{p}_{\text{basic}} =$ ___  
-- Acidic water (`pH < 7`): $\hat{p}_{\text{acidic}} =$ ___
-
-## Question 14 (4 pts)
-Using your probabilities from Question 13, if you observe two groups of $n = 75$ hermit crabs—one in acidic water and one in basic water—what are the Binomial **mean** ($\mu = np$) and **standard deviation** ($\sigma = \sqrt{np(1-p)}$) of the number of crabs with shells in each water type? Round to 2 decimal places and briefly comment on the **biological magnitude** of the difference.
-
-```{r q14}
-# Your R code here
-```
-
-**Summary of results:**  
-- Acidic (`n = 75`): $\mu =$ ___, $\sigma =$ ___  
-- Basic (`n = 75`): $\mu =$ ___, $\sigma =$ ___  
-- Biological interpretation:
-
-## Question 15 (4 pts)
-For two groups of $n = 30$ hermit crabs (one acidic, one basic), calculate the probability that **at least 15** crabs have shells ($P(X \ge 15)$) in each water type (rounded to 3 decimal places).
-
-```{r q15}
-# Your R code here
-```
-
-**Summary of results:**  
-- Acidic (`n = 30`): $P(X \ge 15) =$ ___  
-- Basic (`n = 30`): $P(X \ge 15) =$ ___
-
----
-
-# Part D: Critique the AI Analysis — 14 pts
-
-A student asked an AI assistant to compute two probabilities from Parts B and C:
-1. $P(X < 11)$ for `exdays` over a 14-day period.
-2. $P(X \ge 15)$ for 30 hermit crabs in acidic water (`pH < 7`).
-
-The AI produced the following R code and summary:
+A student asked an AI assistant to calculate $P(\text{Right-eye OR Right-side})$ and $P(\text{Left-eye} \mid \text{Left-side})$ in `QSCI381Eyes.csv`. The AI produced:
 
 ```r
 # AI-generated code
-p_ex <- mean(exdays) / 21
-prob_less_11 <- pbinom(11, size = 14, prob = p_ex)
+p_right_eye  <- mean(eyes$eye == "Right")
+p_right_side <- mean(eyes$side == "Right")
+p_or_ai      <- p_right_eye + p_right_side
 
-p_acidic_ai <- mean(hermit$Shell[hermit$pH <= 7] == "yes")
-prob_at_least_15 <- 1 - pbinom(15, size = 30, prob = p_acidic_ai)
-c(prob_less_11 = prob_less_11, prob_at_least_15 = prob_at_least_15)
+p_left_given_left_ai <- sum(eyes$eye == "Left" & eyes$side == "Left") / sum(eyes$eye == "Left")
+c(p_or_ai = p_or_ai, p_left_given_left_ai = p_left_given_left_ai)
 ```
 
 > **AI-Generated Conclusion:**  
-> *"There is a `prob_less_11` chance of exercising fewer than 11 days in two weeks. For hermit crabs, including `pH <= 7` as acidic gives a larger sample size, and `1 - pbinom(15, 30, p)` gives the probability that at least 15 of 30 crabs have shells."*
+> *"Using the Addition Rule, $P(\text{Right-eye OR Right-side}) = P(\text{Right-eye}) + P(\text{Right-side})$. Also, $P(\text{Left-eye} \mid \text{Left-side}) =$ `p_left_given_left_ai`. Because these two events aren't mutually exclusive, they cannot be independent."*
 
-The AI's code runs in R **without an error message**, yet it contains **three distinct errors**.
-
-## Question 16 (6 pts)
-Identify and explain **three distinct errors** in the AI's code above:
-1. **Strict inequality off-by-one error (`pbinom(11, ...)`):** What probability does `pbinom(11, size = 14, prob = p_ex)` *actually* compute, and why is it wrong for *"fewer than 11"*?
-2. **Upper-tail off-by-one error (`1 - pbinom(15, ...)`):** What probability does `1 - pbinom(15, ...)` *actually* compute, and why does it omit $X = 15$?
-3. **Data filtering / domain flaw (`pH <= 7`):** Why is including `pH == 7` inside the acidic group scientifically wrong here (check `table(hermit$pH)` to see how many neutral crabs were lumped in)?
+## Question 11 (6 pts)
+Identify and explain **three distinct probability flaws** in the AI's code and conclusion:
+1. **Addition Rule flaw:** Why does `p_right_eye + p_right_side` produce an impossible probability (`1.085 > 1`)?
+2. **Conditional probability flaw:** What probability did `p_left_given_left_ai` *actually* compute instead of $P(\text{Left-eye} \mid \text{Left-side})$?
+3. **Conceptual flaw:** Explain why *"because these events aren't mutually exclusive, they cannot be independent"* is backwards.
 
 **Your Written Answer:**  
 1.  
 2.  
 3.  
 
-## Question 17 (4 pts)
-Write and run the **corrected** R code for both probabilities and print the difference between the AI's values and the true values.
+## Question 12 (4 pts)
+Write and run the **corrected** R code for both probabilities.
 
-```{r q17}
+```{r q12}
 # Your corrected R code here
 ```
 
-## Question 18 (4 pts)
-In **2–3 sentences**, summarize the corrected probabilities (rounded to 3 decimal places) and explain a simple rule of thumb you can use on closed-AI exams to avoid off-by-one errors with discrete `pbinom()` queries (`<`, `<=`, `>`, `>=`).
+## Question 13 (4 pts)
+Rewrite the AI's summary in **2–3 accurate sentences**, reporting the corrected probabilities (3 decimal places) and distinguishing **mutually exclusive** from **independent** events.
 
 **Your Written Answer:**  
-*[Write your corrected summary and rule of thumb here]*
+*[Write your corrected summary here]*
 
 ---
 
 ## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
-*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 2):*
-1. When should you use a **permutation** ($P(n,r)$) vs. a **combination** ($C(n,r)$)?
-2. For a discrete Binomial random variable $X$, write the exact `pbinom()` expressions for $P(X < k)$, $P(X \le k)$, $P(X > k)$, and $P(X \ge k)$.
-3. In Part B, compare the observed variance of `exdays` (`var(exdays)`) to the theoretical Binomial variance $np(1-p)$. If the observed variance is much larger, what does that suggest about whether all 25 participants share the same $p$?
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 2, Week 6):*
+1. Explain the difference between $P(A \mid B)$ and $P(B \mid A)$ using the eye-dominance contingency table.
+2. Why can two non-zero-probability **mutually exclusive** events *never* be **independent**?
+3. When do you use a **permutation** ($P(n,r)$) vs. a **combination** ($C(n,r)$)?
