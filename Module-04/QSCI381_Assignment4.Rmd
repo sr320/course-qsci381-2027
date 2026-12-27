@@ -75,6 +75,8 @@ Globally, **8%** of people have blue eyes. On the 23-player US women's soccer sq
 
 # Part B: Hermit Crabs & Water pH (Binomial Application) — 12 pts
 
+> **Meet the Dataset:** Hermit crabs do not grow their own shells—they rely on finding empty snail shells to protect their soft abdomens from predators and waves. As oceans absorb atmospheric $\text{CO}_2$, seawater becomes more acidic (lower pH), which can interfere with marine invertebrates' sensory cues and decision-making. In this laboratory experiment ($n = 113$ crabs), researchers placed hermit crabs in water at varying pH levels and recorded whether each crab successfully located and entered a protective shell (`Shell`: `yes`/`no`), letting us model shell-finding success with the Binomial distribution.
+
 ```{r part-b-setup}
 hermit <- read.csv("hermit.csv", header = TRUE)
 head(hermit)
@@ -108,6 +110,8 @@ For two groups of $n = 30$ hermit crabs (one acidic, one basic), calculate $P(X 
 ---
 
 # Part C: Ship Accidents (Poisson Distribution) — 20 pts
+
+> **Meet the Dataset:** Rare, high-stakes events—like storm damage to ocean-going vessels—are the classic domain of the **Poisson distribution**. Drawn from a landmark marine engineering dataset (originally analyzed by McCullagh & Nelder), `shipaccidents.csv` tracks how many wave-damage incidents occurred across different cargo ship classes (`type`) alongside each class's total accumulated months of active ocean service (`service`). Dividing incidents by service months turns raw counts into an accident rate, allowing maritime engineers to estimate the risk of hull damage over a ship's multi-year career.
 
 The `shipaccidents.csv` dataset records damage incidents (`incidents`) and aggregate months of active service (`service`) for ship types (`type`).
 

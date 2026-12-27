@@ -30,6 +30,8 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 
 # Part A: Rhinoceros Auklet Tracking (Data Types & Scales) — 14 pts
 
+> **Meet the Dataset:** Rhinoceros Auklets (*Cerorhinca monocerata*) are diving seabirds closely related to puffins that nest in underground burrows on **Protection Island**, just west of Port Townsend in the Salish Sea. During the breeding season, parents commute back and forth across Puget Sound and the Strait of Juan de Fuca to catch forage fish (like sand lance and herring) for their chicks. Biologists attached miniature GPS loggers to three adult auklets and recorded their total daily flight distance (in km) over 144 days—giving us a real window into how hard these birds work to find food in local waters.
+
 We will use `BirdMove.csv`, which records daily total flight distances (km) made by three Rhinoceros Auklets fitted with GPS tracking devices on Protection Island (a seabird colony in the Salish Sea). Each row is one day (`date`, `BirdID_1`, `BirdID_2`, `BirdID_3`).
 
 ```{r part-a-setup}
@@ -138,7 +140,7 @@ Rewrite the AI's conclusion in **2–3 statistically accurate sentences** correc
 ---
 
 ## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
-*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 1, Week 3):*
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 1, Week 4):*
 1. What distinguishes an **interval** variable (like temperature in °C) from a **ratio** variable (like flight distance in km)?
 2. What is the key difference between an **observational study** and a **controlled experiment**?
 3. Why does tracking 3 birds for 144 days NOT give you a random sample of 432 independent birds?

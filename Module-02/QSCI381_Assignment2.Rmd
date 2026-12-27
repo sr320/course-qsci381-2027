@@ -30,6 +30,8 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 
 # Part A: Rhinoceros Auklets (Mean, SD, CV & Histograms) — 24 pts
 
+> **Meet the Dataset:** We return to the three GPS-tagged Protection Island Rhinoceros Auklets from Assignment 1, this time asking a deeper ecological question: *Are all three birds equally consistent in their foraging effort, or does one bird swing wildly between short local trips and marathon flights?* Summary statistics like the standard deviation and coefficient of variation (CV) help ecologists separate individual foraging strategies from day-to-day noise.
+
 ```{r part-a-setup}
 BirdMove <- read.csv("BirdMove.csv")
 head(BirdMove)
@@ -84,6 +86,8 @@ Based on your frequency distribution and histogram, is `BirdID_1`'s daily travel
 ---
 
 # Part B: Anesthetic Delivery Methods (Quantiles, $z$-Scores & Empirical Rule) — 34 pts
+
+> **Meet the Dataset:** In orthopedic surgery, anesthesiologists often combine a fast-acting local anesthetic with a longer-lasting one to block pain signals across four nerves. This randomized clinical trial ($n = 103$ patients) tested a practical medical question: *Does injecting the two drugs together as a single **Mixture** numb the nerves faster than injecting them **Sequentially** (5 minutes apart)?* Because a few patients take much longer than average to reach full sensory block, this dataset is a classic real-world test of how skew and outliers affect the mean, SD, and Empirical Rule.
 
 The `anesthetic.csv` dataset records 103 patients randomly assigned to receive two anesthetics either simultaneously (**Mixture**, `group = 1`) or 5 minutes apart (**Sequential**, `group = 2`). The primary outcome is `onset_sensory`: time (minutes) until the 4-nerve sensory block took full effect.
 
@@ -195,7 +199,7 @@ Rewrite the AI's conclusion in **2–3 statistically accurate sentences**.
 ---
 
 ## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
-*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 1, Week 3):*
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 1, Week 4):*
 1. When should you report **median and IQR** instead of **mean and SD**?
 2. Why might two groups have similar **SDs** yet very different **CVs**?
 3. Why does the **Empirical Rule** (68–95–99.7%) break down for strongly right-skewed distributions bounded at 0?

@@ -37,6 +37,8 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 
 # Part A: Fatal Black Bear Attacks ($\chi^2$ Goodness-of-Fit Test) — 20 pts
 
+> **Meet the Dataset:** Conventional trailhead wisdom says that mother black bears defending cubs are the biggest danger in bear country—and while that is often true for *grizzly* bears, is it actually true for *American black bears* (*Ursus americanus*)? Wildlife biologist Stephen Herrero and colleagues compiled every documented fatal black bear attack in North America since 1900 ($n = 63$ cases with known bear sex/status). A $\chi^2$ goodness-of-fit test puts trailhead folklore head-to-head against a century of real wildlife records—with a surprising result for hiker safety.
+
 On your way to a trailhead in bear country, a logger tells you that **50%** of fatal black bear attacks are committed by mother bears defending their cubs, while the remaining attacks are equally split between lone males (**25%**) and lone females (**25%**). Checking historical records of fatal black bear attacks in North America since 1900, you find:
 
 | Type of Black Bear | Documented Fatal Attacks | Expected Proportion ($p_0$) |
@@ -108,6 +110,8 @@ Write a concise 2–3 sentence biological/safety interpretation of your result. 
 ---
 
 # Part B: Pacific Ocean Warming & Seabird Mortality ($\chi^2$ Test of Independence) — 24 pts
+
+> **Meet the Dataset:** Between 2014 and 2016, an unprecedented marine heatwave nicknamed **"The Blob"** warmed the Northeast Pacific Ocean by several degrees, collapsing forage fish and krill populations along the West Coast. Citizen-science beach surveys (such as UW's own **COASST** program) recovered thousands of dead seabirds along southern Washington beaches during both the cooler `2007–2009` ocean regime (`"cold"`) and the `2014–2016` heatwave (`"warm"`), totaling $n = 6,413$ birds across taxonomic groups (`bird.id`). A $\chi^2$ test of independence reveals whether ocean warming simply increased mortality evenly—or disproportionately hit specific seabird species.
 
 In 2014, the Northeast Pacific shifted from a cooler ocean regime (`2007–2009`, `"cold"`) to a warm marine heatwave regime (`2014–2016`, `"warm"`), altering the quality and quantity of seabird prey (forage fish and krill). Each row in `seabird_mortality.csv` is a dead seabird recovered on a southern Washington beach, with taxonomic group (`bird.id`) and temperature regime (`temp.regime`).
 

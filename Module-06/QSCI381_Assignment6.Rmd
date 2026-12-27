@@ -30,6 +30,8 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 
 # Part A: Old Faithful Geyser (Sampling Distributions & CLT) — 28 pts
 
+> **Meet the Dataset:** Few natural phenomena are as famously watched—or as impatiently timed—as **Old Faithful Geyser** in Yellowstone National Park. This classic dataset logs 272 consecutive eruptions, recording both eruption duration (`eruptions`) and waiting time until the next blast (`waiting`, in minutes). Notice that Old Faithful's waiting times are **bimodal** (short eruptions lead to short waits; long eruptions lead to long waits)—making it the ultimate proving ground for the Central Limit Theorem, which guarantees that *sample means* still become bell-shaped even when the underlying population is not!
+
 R's built-in `faithful` dataset contains 272 observations of waiting time (`waiting`, min) and eruption duration (`eruptions`, min) for Old Faithful Geyser. Treat all 272 observations as the **population**.
 
 ```{r part-a-setup}
@@ -80,6 +82,8 @@ Using the standard error from Question 3, calculate the range of sample means (c
 
 # Part B: Washington Wildlife Photography (Confidence Intervals for Proportions) — 22 pts
 
+> **Meet the Dataset:** How can land managers monitor where visitors actually encounter wildlife across millions of acres of rugged mountains? Conservation scientists at UW and partner agencies have turned to **social media as ecological data**, scraping geotagged Instagram posts from the Washington Cascades ($n = 514$ photos) and coding whether each photo was taken inside a National Park (`NatPark = "Y"`) versus a neighboring National Forest (`"N"`) and whether it featured wildlife (`Wildlife = 1`). Here, confidence intervals for proportions help quantify how much more (or less) frequently visitors photograph wildlife in parks vs. forests.
+
 The `nationalparks_images.csv` dataset records Instagram photos taken across the Washington Cascades, noting whether each photo was inside a National Park (`NatPark`: `"Y"` or `"N"`, where `"N"` = National Forest) and whether it captured wildlife (`Wildlife`: `1` = yes, `0` = no).
 
 ```{r part-b-setup}
@@ -117,6 +121,8 @@ Compare the two 90% CIs and point estimates. Do they suggest a genuine differenc
 ---
 
 # Part C: Feral Cat Home Ranges on Mauna Kea ($t$-Confidence Intervals) — 18 pts
+
+> **Meet the Dataset:** On the high volcanic slopes of **Mauna Kea, Hawai'i**, introduced feral cats are a major predator of endangered native birds like the Palila. To design effective conservation management zones, Goltz et al. (2008) radio-collared nine male feral cats and tracked how many square kilometers each cat roamed. Because field telemetry is expensive and sample sizes are small ($n = 9$), conservation biologists rely on the **$t$-distribution** to account for extra uncertainty when estimating the true average home range.
 
 Goltz et al. (2008) estimated home range sizes ($\text{km}^2$) for $n = 9$ male feral cats on Mauna Kea, Hawai'i (assume home ranges are approximately normally distributed):
 

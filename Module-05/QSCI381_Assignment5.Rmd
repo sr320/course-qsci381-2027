@@ -30,6 +30,8 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 
 # Part A: Auditory vs. Visual Reaction Times (Normal Distribution) — 22 pts
 
+> **Meet the Dataset:** How many milliseconds faster does your brain react to a sudden sound than to a flash of light—and does musical training sharpen that edge? In this cognitive neuroscience experiment ($n = 72$ trials across Musicians and Non-Musicians), participants pressed a response key as quickly as possible after either an **auditory** beep or a **visual** cue (`ResponseTime` in ms). Because biological reaction times cluster around a bell-shaped average with natural human variation, this dataset lets us use the Normal distribution to calculate percentiles and identify unusually fast or slow responses.
+
 The `AudioVisual.csv` dataset records average reaction times (`ResponseTime`, in ms) for subjects responding to an **auditory** (`"auditory"`) or **visual** (`"visual"`) stimulus.
 
 ```{r part-a-setup}
@@ -90,6 +92,8 @@ Compare your Normal-model 10th percentile for **visual** reaction times (Questio
 ---
 
 # Part B: Audiology Word Recognition (Normal Approximation to Binomial) — 14 pts
+
+> **Meet the Dataset:** Understanding a friend talking in a crowded coffee shop is one of the hardest tasks for the human auditory system. In this audiology study, 24 participants listened to 200 calibrated spoken words played over standardized background noise and recorded how many words they identified correctly (`Correct` out of `Nwords = 200`). With 200 independent-like word trials per listener, this dataset illustrates when—and why—the smooth Normal curve can accurately approximate a discrete Binomial count.
 
 In `Hearing_data.csv`, 24 subjects listened to $n = 200$ calibrated words (`Nwords`) played over background noise and identified as many as possible (`Correct`).
 

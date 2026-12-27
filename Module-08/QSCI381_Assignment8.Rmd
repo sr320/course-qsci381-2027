@@ -30,6 +30,8 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 
 # Part A: Pacific Brant Overflights (Two-Sample $z$-Test for Proportions) — 18 pts
 
+> **Meet the Dataset:** **Pacific Brant** (*Branta bernicla nigricans*) are small, dark sea geese that rely on coastal eelgrass beds along the Pacific Flyway to refuel during migration. When low-flying aircraft disturb a resting flock, the birds burn precious fat reserves taking flight instead of feeding. In this 1994 wildlife-disturbance study ($n = 266$ flock observations), biologists recorded whether Brant flocks flushed (`Flight = 1`) during `"low"` versus `"high"` altitude helicopter overflights—data directly used to set minimum flight-altitude regulations over coastal refuges.
+
 A 1994 study investigated the effects of helicopter overflights on the behavior of Pacific Brant (a small migratory goose). Each row in `FlightResponse.csv` represents a flock of Brant observed during one overflight:
 - `Obs.ID`: Flock identifier
 - `AltCat`: Overflight altitude category (`"low"` or `"high"`)
@@ -102,6 +104,8 @@ Based on Question 4, state your statistical decision (reject or fail to reject $
 ---
 
 # Part B: North Carolina Birth Weights ($F$-Test & Two-Sample $t$-Test) — 24 pts
+
+> **Meet the Dataset:** Birth weight is one of the strongest early indicators of infant health and survival. This dataset is a random sample of nearly 1,000 births recorded in **North Carolina in 2001**, tracking newborn weight (`weight`, in lbs), gestation length (`weeks`), prenatal visits, and maternal smoking status (`habit`). By comparing full-term babies born to smoking vs. non-smoking mothers, we practice both testing whether two groups share equal variance ($F$-test) and asking whether a statistically significant difference in pounds is also clinically meaningful.
 
 The `north_carolina_births.csv` dataset contains a random sample of births in North Carolina in 2001. We will compare birth weights (`weight`, in pounds) between full-term babies born to smoking vs. non-smoking mothers.
 
@@ -178,6 +182,8 @@ State your statistical decision at $\alpha = 0.01$ and write a clear conclusion 
 ---
 
 # Part C: Cuckoo Egg Lengths (One-Way ANOVA) — 22 pts
+
+> **Meet the Dataset:** The Common Cuckoo (*Cuculus canorus*) is nature's most famous brood parasite: female cuckoos lay their eggs inside the nests of smaller songbirds (like Meadow Pipits, Wrens, and Robins) and leave the foster parents to raise the cuckoo chick. In 1902, biologist Oswald Latter measured 120 cuckoo eggs across six host species (`Bird`) to test a remarkable evolutionary hypothesis: *Do cuckoo lineages that parasitize different hosts evolve different egg sizes to match their hosts' eggs?* One-way ANOVA lets us test all six host species simultaneously without inflating our false-positive rate.
 
 Cuckoos are brood parasites that lay their eggs in the nests of other (host) bird species. The `cuckoo_eggs.csv` dataset records the length (`Length`, in mm) of cuckoo eggs found in the nests of six host species (`Bird`).
 

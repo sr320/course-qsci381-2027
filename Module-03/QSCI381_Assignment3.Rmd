@@ -30,6 +30,8 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 
 # Part A: Eye Dominance & Seating Location (Contingency Tables & Probability) — 24 pts
 
+> **Meet the Dataset:** Just like you have a dominant hand, most people have a **dominant eye**—the eye your brain prefers when aligning objects at a distance. Past Q SCI 381 students ran a quick in-class survey recording each student's dominant eye (`Left` vs. `Right`), where they chose to sit in the lecture hall (`Left`, `Middle`, or `Right` section and row number), and whether they were a morning person ($n = 117$). Do right-eye-dominant students subconsciously favor one side of the room? Conditional probability lets us check whether seating choice and eye dominance are independent—or subtly linked.
+
 The `QSCI381Eyes.csv` dataset records class survey responses on eye dominance (`eye`: `Right`/`Left`) and lecture-hall seating (`side`: `Left`/`Middle`/`Right`, `row`, `morning`).
 
 ```{r part-a-setup}
@@ -178,7 +180,7 @@ Rewrite the AI's summary in **2–3 accurate sentences**, reporting the correcte
 ---
 
 ## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
-*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 2, Week 6):*
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 1, Week 4):*
 1. Explain the difference between $P(A \mid B)$ and $P(B \mid A)$ using the eye-dominance contingency table.
 2. Why can two non-zero-probability **mutually exclusive** events *never* be **independent**?
 3. When do you use a **permutation** ($P(n,r)$) vs. a **combination** ($C(n,r)$)?

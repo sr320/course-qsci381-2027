@@ -64,6 +64,8 @@ State your statistical decision at $\alpha = 0.01$ and write a clear 2-sentence 
 
 # Part B: Seaduck Bill Lengths (One-Sample $t$-Test) — 26 pts
 
+> **Meet the Dataset:** Every winter, tens of thousands of **Surf Scoters** (*Melanitta perspicillata*) and **White-winged Scoters** (*Melanitta deglandi*) migrate south from Arctic and boreal breeding grounds to overwinter in the sheltered bays of Puget Sound and the Salish Sea, diving for mussels and clams. This dataset ($n = 952$ birds) compiles morphological measurements—bill length, wing length, and tarsus (leg) length in millimeters—used by wildlife biologists to study seaduck body condition, sex/species identification, and foraging ecology. Here, we use a one-sample $t$-test to check whether Surf Scoter bill lengths in our sample match a biologist's historical benchmark.
+
 The `qsci_scoters.csv` dataset records morphological measurements (`bill_length`, `wing_length`, `tarsus_length`, in mm) for two seaduck species: **Surf Scoter** and **White-winged Scoter**.
 
 ```{r part-b-setup}
