@@ -1,0 +1,245 @@
+---
+title: "Q SCI 381 — Assignment 6: t-Confidence Intervals & One-Sample Hypothesis Tests"
+author: "YOUR NAME HERE"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    toc: false
+    number_sections: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+## Instructions & Submission
+- **Data file:** Available in your UW JupyterHub RStudio `COURSE MATERIALS` directory (`qsci_scoters.csv`).
+- **Format:** Knit this document to **PDF** and submit to **Gradescope**. Make sure all code, R output, and plots are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
+- **Rounding:** Follow the rounding instructions in each part and always show the R code used to compute numeric answers.
+- **Total Points:** 69 points (Part A: 18 pts | Part B: 11 pts | Part C: 26 pts | Part D: 12 pts | AI Attribution: 2 pts).
+
+---
+
+## AI Attribution & Verification Note (2 pts)
+*Per course policy, AI tools are permitted on homework with attribution. In 1–2 sentences below, state which AI tool(s) you used (if any), what you used them for (e.g., debugging R syntax, formatting plots), and how you verified that the statistical methods and answers are correct. If you did not use AI, simply write "No AI tools used."*
+
+**Your Attribution Note:**  
+*[Write your 1–2 sentence note here]*
+
+---
+
+# Part A: Feral Cat Home Ranges on Mauna Kea ($t$-Confidence Intervals) — 18 pts
+
+Goltz et al. (2008) estimated home range sizes ($\text{km}^2$) for $n = 9$ male feral cats on Mauna Kea, Hawai'i, where introduced predators threaten native birds. Assume home ranges are approximately normally distributed.
+
+```{r part-a-setup}
+cat_ranges <- c(11.67, 20.5, 12.79, 11.76, 8.75, 8.31, 14.82, 16.31, 7.96)
+```
+
+## Question 1 (2 pts)
+Calculate and report the **sample mean ($\bar{x}$)** and **sample standard deviation ($s$)** of male feral cat home range size (rounded to 2 decimal places).
+
+```{r q1}
+# Your R code here
+```
+
+**Summary of results:**  
+- $\bar{x} =$ ___ $\text{km}^2$, $s =$ ___ $\text{km}^2$
+
+## Question 2 (2 pts)
+Given $n = 9$, why can we still construct a valid **$t$-based confidence interval** for the population mean even though $n < 30$? And why must we use the **$t$-distribution** rather than the standard Normal ($z$) distribution here?
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+## Question 3 (4 pts)
+For a **90% confidence level**, calculate the critical value $t^*$ (`qt()`), standard error ($SE$), and **margin of error ($ME$)** (rounded to 3 decimal places).
+
+```{r q3}
+# Your R code here
+```
+
+**Summary of results:**  
+- $df =$ ___, $t^* =$ ___, $SE =$ ___, $ME =$ ___ $\text{km}^2$
+
+## Question 4 (3 pts)
+Calculate the **90% confidence interval** bounds for the mean home range size of male feral cats on Mauna Kea (rounded to 2 decimal places).
+
+```{r q4}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- 90% CI: [ ___, ___ ] $\text{km}^2$
+
+## Question 5 (2 pts)
+Write a concise, statistically accurate 1–2 sentence conservation interpretation of your 90% confidence interval for wildlife managers planning predator control on Mauna Kea.
+
+**Your Written Answer:**  
+*[Write your interpretation here]*
+
+## Question 6 (5 pts)
+Repeat your calculation for a **99% confidence level** (rounded to 2 decimal places). Based on your 99% CI, is a population mean home range of **$20\text{ km}^2$** plausible at the 99% confidence level? Explain why the 99% CI is wider than the 90% CI.
+
+```{r q6}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- 99% CI: [ ___, ___ ] $\text{km}^2$  
+- Is $20\text{ km}^2$ plausible?
+
+---
+
+# Part B: US Passport Ownership (One-Sample $z$-Test for Proportions) — 11 pts
+
+It is claimed that **37%** of US citizens hold a valid US passport. In a random survey of $n = 348$ citizens, $x = 141$ reported having a valid passport.
+
+## Question 7 (2 pts)
+Write out the null ($H_0$) and alternative ($H_a$) hypotheses for testing this claim (in words and mathematically using $p$), and indicate which hypothesis represents the claim.
+
+**Your Written Answer:**  
+- $H_0$:  
+- $H_a$:  
+- Claim:
+
+## Question 8 (4 pts)
+Calculate the sample proportion ($\hat{p}$), null standard error ($SE_0 = \sqrt{p_0(1-p_0)/n}$), and standardized test statistic ($z$) for a one-sample $z$-test (rounded to 3 decimal places).
+
+```{r q8}
+# Your R code here
+```
+
+**Summary of results:**  
+- $\hat{p} =$ ___, $SE_0 =$ ___, $z =$ ___
+
+## Question 9 (2 pts)
+Calculate the two-tailed critical value(s) $\pm z_{\text{crit}}$ for rejecting $H_0$ at $\alpha = 0.01$ (rounded to 3 decimal places), as well as the two-tailed $p$-value.
+
+```{r q9}
+# Your R code here
+```
+
+**Summary of results:**  
+- $z_{\text{crit}} =$ $\pm$___, $p$-value $=$ ___
+
+## Question 10 (3 pts)
+State your statistical decision at $\alpha = 0.01$ and write a clear 2-sentence conclusion regarding the 37% claim, explicitly referencing your test statistic, critical threshold (or $p$-value), and observed proportion.
+
+**Your Written Answer:**  
+*[Write your conclusion here]*
+
+---
+
+# Part C: Seaduck Bill Lengths (One-Sample $t$-Test) — 26 pts
+
+The `qsci_scoters.csv` dataset records morphological measurements (`bill_length`, `wing_length`, `tarsus_length`, in mm) for two seaduck species: **Surf Scoter** and **White-winged Scoter**.
+
+```{r part-c-setup}
+scot <- read.csv("qsci_scoters.csv")
+surf <- scot[scot$Species == "Surf Scoter", ]
+ww   <- scot[scot$Species == "White-winged Scoter", ]
+head(scot)
+```
+
+## Question 11 (6 pts)
+Calculate the **sample size ($n$)**, **mean**, and **standard deviation** of `bill_length` (mm) for each species (rounded to 2 decimal places).
+
+```{r q11}
+# Your R code here
+```
+
+| Species | Sample Size ($n$) | Mean Bill Length (mm) | SD (mm) |
+|---|---:|---:|---:|
+| Surf Scoter | | | |
+| White-winged Scoter | | | |
+
+## Question 12 (5 pts)
+Plot a histogram of `bill_length` (mm) for each species with clear axis labels and titles. Based on the histograms (and sample sizes), comment on normality and whether a one-sample $t$-test is appropriate.
+
+```{r q12}
+# Your R code here
+```
+
+**Your Written Answer:**  
+*[Assess normality and test appropriateness here]*
+
+## Question 13 (3 pts)
+A biologist claims that the mean bill length of **Surf Scoters** is **at least 39 mm** ($\mu \ge 39$). Write out $H_0$ and $H_a$ (in words and mathematically) and indicate which hypothesis represents the claim.
+
+**Your Written Answer:**  
+- $H_0$:  
+- $H_a$:  
+- Claim:
+
+## Question 14 (9 pts)
+Using your Surf Scoter summary statistics from Question 11, perform a one-sample $t$-test of your hypotheses from Question 13 at $\alpha = 0.05$. Show your R code and report (rounded to 3 decimal places):
+1. Sample mean ($\bar{x}$)
+2. Standard error ($SE = s / \sqrt{n}$)
+3. Standardized $t$ test statistic and degrees of freedom ($df$)
+4. Critical value $t_{\text{crit}}$ at $\alpha = 0.05$
+5. $p$-value
+
+```{r q14}
+# Your R code here
+```
+
+**Summary of test results:**  
+- $\bar{x} =$ ___ mm, $SE =$ ___ mm  
+- $t =$ ___, $df =$ ___, $t_{\text{crit}} =$ ___, $p$-value $=$ ___
+
+## Question 15 (3 pts)
+State your decision at $\alpha = 0.05$ and write a concise biological conclusion regarding the claim. **Comment on practical/biological significance:** how many millimeters does the Surf Scoter mean differ from 39 mm, and why can even a small difference become statistically significant when $n$ is large?
+
+**Your Written Answer:**  
+*[Write your conclusion and practical significance comment here]*
+
+---
+
+# Part D: Critique the AI Analysis — 12 pts
+
+A student asked an AI assistant to test the biologist's claim in Part C ($H_0: \mu \ge 39$ vs. $H_a: \mu < 39$ for Surf Scoters at $\alpha = 0.05$) and also compute the 95% CI for feral cat home ranges in Part A. The AI produced:
+
+```r
+# AI-generated code
+t_res_ai <- t.test(surf$bill_length, mu = 39, alternative = "two.sided")
+cat_ci_ai <- mean(cat_ranges) + c(-1, 1) * qnorm(0.975) * sd(cat_ranges) / sqrt(length(cat_ranges))
+list(p_value_ai = t_res_ai$p.value, cat_ci_ai = cat_ci_ai)
+```
+
+> **AI-Generated Conclusion:**  
+> *"We ran a two-sided $t$-test for Surf Scoter bill length against 39 mm. If we fail to reject $H_0$, we prove that the true mean bill length is at least 39 mm. For the 9 Mauna Kea cats, `qnorm(0.975)` gives the exact 95% confidence interval for the population mean."*
+
+The AI's code runs in R **without an error message**, yet both the code and reasoning contain **three distinct statistical flaws**.
+
+## Question 16 (6 pts)
+Identify and explain **three distinct flaws** above:
+1. **One-tailed vs. two-tailed flaw:** Why is `alternative = "two.sided"` wrong for testing $H_0: \mu \ge 39$ vs. $H_a: \mu < 39$, and how does it affect the $p$-value?
+2. **Small-sample $z$ vs. $t$ flaw:** Why is `qnorm(0.975)` invalid for the 9 feral cats (`cat_ranges`), and does using $z$ instead of $t$ make the CI **too narrow** or **too wide**?
+3. **Hypothesis-testing logic flaw:** Why is *"failing to reject $H_0$ proves $H_0$ is true"* scientifically incorrect?
+
+**Your Written Answer:**  
+1.  
+2.  
+3.  
+
+## Question 17 (3 pts)
+Write and run the **corrected** R code for both the one-sided Surf Scoter $t$-test (`alternative = "less"`) and the 95% $t$-CI for `cat_ranges`.
+
+```{r q17}
+# Your corrected R code here
+```
+
+## Question 18 (3 pts)
+Rewrite the AI's summary in **2–3 accurate sentences** reporting the corrected one-sided $p$-value and corrected 95% $t$-CI without overclaiming proof of $H_0$.
+
+**Your Written Answer:**  
+*[Write your corrected summary here]*
+
+---
+
+## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 3):*
+1. When do you use a **one-sample $z$-test** vs. a **one-sample $t$-test**?
+2. In a one-sample $z$-test for a proportion, why do we plug $p_0$ (not $\hat{p}$) into the standard error formula $\sqrt{p_0(1-p_0)/n}$, whereas a confidence interval uses $\hat{p}$?
+3. How does a large sample size ($n > 400$) affect the $p$-value for a tiny biological difference (e.g., 0.3 mm)?

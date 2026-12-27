@@ -1,0 +1,152 @@
+---
+title: "Q SCI 381 — Assignment 9: Correlation & Simple Linear Regression"
+author: "YOUR NAME HERE"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    toc: false
+    number_sections: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+## Instructions & Submission
+- **Data file:** Available in your UW JupyterHub RStudio `COURSE MATERIALS` directory (`alligator_sex_ratio.csv`).
+- **Format:** Knit this document to **PDF** and submit to **Gradescope**. Make sure all code, R output, and plots are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
+- **Rounding:** Follow the rounding instructions in each part and always show the R code used to compute numeric answers.
+- **Total Points:** 45 points (Part A: 29 pts | Part B: 14 pts | AI Attribution: 2 pts; plus optional 5-pt Course Evaluation bonus).
+
+---
+
+## AI Attribution & Verification Note (2 pts)
+*Per course policy, AI tools are permitted on homework with attribution. In 1–2 sentences below, state which AI tool(s) you used (if any), what you used them for (e.g., debugging R syntax, formatting plots), and how you verified that the statistical methods and answers are correct. If you did not use AI, simply write "No AI tools used."*
+
+**Your Attribution Note:**  
+*[Write your 1–2 sentence note here]*
+
+---
+
+## Optional Bonus: Course Evaluation (+5 pts)
+*Your feedback helps us improve Q SCI 381 for future quarters. Once you have submitted your UW Course Evaluation, indicate completion below for 5 bonus points:*
+
+- **Did you complete the course evaluation?** *(Write "Yes" or "No")*: ___
+
+---
+
+# Part A: Temperature-Dependent Sex Determination in American Alligators — 29 pts
+
+The American Alligator (*Alligator mississippiensis*) exhibits temperature-dependent sex determination: the nest incubation temperature (`temperature`, in °C) influences the proportion of female hatchlings (`p.female`, between 0 and 1).
+
+Run the setup chunk below to load `alligator_sex_ratio.csv` and check the range of observed temperatures:
+
+```{r part-a-setup}
+gator <- read.csv("alligator_sex_ratio.csv")
+head(gator)
+summary(gator[, c("temperature", "p.female")])
+```
+
+## Question 1 (8 pts)
+Create a scatterplot of the **proportion of female hatchlings** (`p.female`, $y$-axis) against **nest temperature** (`temperature`, $x$-axis), with clear axis labels (including °C) and a meaningful title. Describe the direction, strength, and shape (linear vs. curved/bounded) of the relationship.
+
+```{r q1}
+# Your R code here
+```
+
+**Your Written Answer:**  
+*[Describe the scatterplot here]*
+
+## Question 2 (10 pts)
+Calculate Pearson's correlation coefficient ($r$) between `p.female` and `temperature`, and test whether the population correlation differs significantly from zero ($H_0: \rho = 0$ vs. $H_a: \rho \neq 0$) at $\alpha = 0.01$ using `cor.test()`. Report $r$, $R^2$, test statistic $t$, $df$, $p$-value (rounded to 3 decimal places), and your decision.
+
+```{r q2}
+# Your R code here
+```
+
+**Summary of results:**  
+- $r =$ ___, $R^2 =$ ___  
+- $t =$ ___, $df =$ ___, $p$-value $=$ ___  
+- Decision at $\alpha = 0.01$:
+
+## Question 3 (5 pts)
+Fit a simple linear regression model predicting `p.female` from `temperature` using `lm(p.female ~ temperature, data = gator)`. Report the estimated **intercept** ($b_0$) and **slope** ($b_1$) rounded to 3 decimal places, overlay the fitted line on your scatterplot with `abline()`, and write a clear biological interpretation of the **slope** in original units (change in proportion of females per +1 °C).
+
+```{r q3}
+# Your R code here
+```
+
+**Summary of model:**  
+- Fitted equation: $\widehat{\text{p.female}} =$ ___ $+$ ___ $\times \text{temperature}$  
+- Slope interpretation (practical/biological magnitude):
+
+## Question 4 (4 pts)
+Use your fitted regression equation from Question 3 to predict the expected proportion of female hatchlings at nest temperatures of:
+1. **$32^\circ\text{C}$** (2 pts)
+2. **$33^\circ\text{C}$** (2 pts)
+
+```{r q4}
+# Your R code here
+```
+
+**Predicted proportions:**  
+- At $32^\circ\text{C}$: $\widehat{\text{p.female}} =$ ___  
+- At $33^\circ\text{C}$: $\widehat{\text{p.female}} =$ ___
+
+## Question 5 (2 pts)
+Look closely at your predicted values in Question 4—especially at $33^\circ\text{C}$—and compare them to the mathematically possible range of a proportion ($[0, 1]$). What does this tell you about the **domain of applicability** and limitations of fitting a straight-line model to proportion data?
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+---
+
+# Part B: Critique the AI Analysis — 14 pts
+
+A student asked an AI assistant to fit a linear regression to predict `p.female` from `temperature` in `alligator_sex_ratio.csv`, forecast the female hatchling proportion under a **$35^\circ\text{C}$** climate-warming scenario, and interpret $r$ and $R^2$. The AI produced:
+
+```r
+# AI-generated code
+mod_ai <- lm(temperature ~ p.female, data = gator)
+summary(mod_ai)
+r_val <- cor(gator$temperature, gator$p.female)
+pred_35 <- coef(mod_ai)[1] + coef(mod_ai)[2] * 35
+c(r = r_val, pred_35 = pred_35)
+```
+
+> **AI-Generated Conclusion:**  
+> *"We fitted `lm(temperature ~ p.female, data = gator)` to predict female hatchling proportion from temperature. Because $r$ is strongly negative ($p < 0.001$), our linear model proves that a $35^\circ\text{C}$ nest will produce `pred_35` proportion of females, and $r$ tells us the exact percentage of variance in sex ratio explained by temperature."*
+
+The AI's code runs in R **without an error message**, yet both the code and conclusion contain **three serious statistical flaws**.
+
+## Question 6 (6 pts)
+Identify and explain **three distinct statistical flaws** above:
+1. **Reversed formula flaw (`temperature ~ p.female`):** In R's `lm(y ~ x)` syntax, which variable did the AI put as the response ($y$) and which as the predictor ($x$)? Why did plugging `35` into `pred_35` produce a nonsensical number?
+2. **Extrapolation & range-violation flaw:** Even with the *correct* model (`p.female ~ temperature`), why is predicting at **$35^\circ\text{C}$** statistically invalid (check `range(gator$temperature)` and what the linear equation outputs at $35^\circ\text{C}$)?
+3. **$r$ vs. $R^2$ interpretation flaw:** Why is $r$ **not** the percentage of variance explained (what quantity *is*, and what is its value here)?
+
+**Your Written Answer:**  
+1.  
+2.  
+3.  
+
+## Question 7 (4 pts)
+Write and run the **corrected** R code that fits `lm(p.female ~ temperature, data = gator)`, prints $r$ and $R^2$, prints the observed temperature range (`range(gator$temperature)`), and shows what the linear model nonsensically predicts at $35^\circ\text{C}$.
+
+```{r q7}
+# Your corrected R code here
+```
+
+## Question 8 (4 pts)
+Rewrite the AI's summary in **2–3 statistically accurate sentences** correctly interpreting $R^2$, the slope within the observed temperature range, and why the linear model cannot be extrapolated to $35^\circ\text{C}$.
+
+**Your Written Answer:**  
+*[Write your corrected summary here]*
+
+---
+
+## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for the Final Exam):*
+1. What is the difference between **correlation ($r$)** and **regression slope ($b_1$)**? Which one changes if you convert temperature from °C to °F, and which one stays the same?
+2. What does **$R^2$** measure, and why can't a high $R^2$ alone tell you whether a relationship is truly linear (rather than curved)?
+3. Why is **extrapolation** beyond the observed range of $x$ risky in ecological linear regression models?

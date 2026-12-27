@@ -1,0 +1,264 @@
+---
+title: "Q SCI 381 — Assignment 4: Binomial, Poisson & Normal Distributions"
+author: "YOUR NAME HERE"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    toc: false
+    number_sections: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+## Instructions & Submission
+- **Data files:** Available in your UW JupyterHub RStudio `COURSE MATERIALS` directory (`shipaccidents.csv`, `AudioVisual.csv`).
+- **Format:** Knit this document to **PDF** and submit to **Gradescope**. Make sure all code, R output, and plots are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
+- **Rounding:** Follow the rounding instructions in each part and always show the R code used to compute numeric answers.
+- **Total Points:** 71 points (Part A: 11 pts | Part B: 22 pts | Part C: 22 pts | Part D: 14 pts | AI Attribution: 2 pts).
+
+---
+
+## AI Attribution & Verification Note (2 pts)
+*Per course policy, AI tools are permitted on homework with attribution. In 1–2 sentences below, state which AI tool(s) you used (if any), what you used them for (e.g., debugging R syntax, formatting plots), and how you verified that the statistical methods and answers are correct. If you did not use AI, simply write "No AI tools used."*
+
+**Your Attribution Note:**  
+*[Write your 1–2 sentence note here]*
+
+---
+
+# Part A: Global Blue-Eye Frequency (Binomial Distribution) — 11 pts
+
+Globally, approximately **8%** of people have blue eyes. The US women's soccer squad has **23 players**, of whom **7** have blue eyes.
+
+## Question 1 (2 pts)
+Using `dbinom()`, calculate the probability of observing **exactly 7** blue-eyed players out of 23 if the probability for any single player were $p = 0.08$ (rounded to 4 decimal places).
+
+```{r q1}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- $P(X = 7) =$ ___
+
+## Question 2 (4 pts)
+If the squad were a random sample from the global population ($p = 0.08$), what is the **most likely** number of blue-eyed players (the mode of the distribution) and its probability? *(Hint: evaluate `dbinom()` across a range of counts near $np$.)*
+
+```{r q2}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- Most likely count $=$ ___, Probability $=$ ___
+
+## Question 3 (3 pts)
+Using `qbinom()`, calculate the **95th percentile** (upper limit of the count of blue-eyed players out of 23 that you would expect to observe with 0.95 cumulative probability if $p = 0.08$).
+
+```{r q3}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- 95th percentile count $=$ ___
+
+## Question 4 (2 pts)
+Using Questions 1–3, evaluate how unusual the observed count of 7 blue-eyed players is under $p = 0.08$, and give a realistic **sampling / demographic explanation** for the discrepancy.
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+---
+
+# Part B: Ship Accidents (Poisson Distribution) — 22 pts
+
+The `shipaccidents.csv` dataset records damage incidents (`incidents`) and aggregate months of active service (`service`) for different ship types (`type`).
+
+```{r part-b-setup}
+ship <- read.csv("shipaccidents.csv")
+head(ship)
+```
+
+## Question 5 (5 pts)
+Plot a histogram of `incidents` with clear axis labels and your name in the title. Briefly describe the shape and main features of the distribution.
+
+```{r q5}
+# Your R code here
+```
+
+**Your Written Answer:**  
+*[Describe the histogram shape and features here]*
+
+## Question 6 (4 pts)
+Create a new column `ship$rate <- ship$incidents / ship$service` (incidents per month). Report the **mean** and **range** (min and max) of incident rates across ship types (rounded to 5 decimal places).
+
+```{r q6}
+# Your R code here
+```
+
+**Summary of results:**  
+- Mean rate $=$ ___ incidents/month  
+- Range $=$ ___ to ___ incidents/month
+
+## Question 7 (2 pts)
+Using the mean incident rate from Question 6, what is the expected number of incidents ($\lambda$) for an individual ship in service for **50 years (600 months)** (rounded to 2 decimal places)?
+
+```{r q7}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- Expected incidents in 600 months ($\lambda$) $=$ ___
+
+For Questions 8–9, use the incident rate for ship type **`E3`** over the first **10 years (120 months)** of service.
+
+## Question 8 (3 pts)
+Calculate the probability of observing **exactly 1 incident** in the first 10 years (120 months) of service for ship type `E3` (rounded to 3 decimal places).
+
+```{r q8}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- $\lambda_{E3, 120} =$ ___, $P(X = 1) =$ ___
+
+## Question 9 (4 pts)
+Calculate the probability of observing **at least 2 incidents** ($P(X \ge 2)$) in the first 10 years (120 months) of service for ship type `E3` (rounded to 3 decimal places).
+
+```{r q9}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- $P(X \ge 2) =$ ___
+
+## Question 10 (4 pts)
+Assuming incident counts follow a Poisson distribution, calculate the **most likely** incident count for a vessel of type **`C5`** in service for **40 years (480 months)**, reporting both the count and its probability (rounded to 3 decimal places).
+
+```{r q10}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- Most likely count $=$ ___, Probability $=$ ___
+
+---
+
+# Part C: Auditory vs. Visual Reaction Times (Normal Distribution) — 22 pts
+
+The `AudioVisual.csv` dataset records average reaction times (`ResponseTime`, in ms) for subjects responding to an **auditory** (`"auditory"`) or **visual** (`"visual"`) stimulus.
+
+```{r part-c-setup}
+av <- read.csv("AudioVisual.csv")
+aud <- av[av$Stimulus == "auditory", ]
+vis <- av[av$Stimulus == "visual", ]
+head(av)
+```
+
+## Question 11 (6 pts)
+Calculate the **mean** and **standard deviation** of `ResponseTime` (ms) for auditory and visual stimuli (rounded to 1 decimal place). State which stimulus yields faster responses, which yields more consistent responses, and comment on the **practical magnitude** of the difference (in milliseconds).
+
+```{r q11}
+# Your R code here
+```
+
+**Summary of results:**  
+- Auditory: mean $=$ ___ ms, SD $=$ ___ ms  
+- Visual: mean $=$ ___ ms, SD $=$ ___ ms  
+- Practical interpretation:
+
+## Question 12 (3 pts)
+In track and field, a reaction time under **100 ms** to the starting gun is disqualified as a false start. Assuming auditory reaction times follow a Normal distribution with your Question 11 mean and SD, what proportion of responses would be flagged as a false start (rounded to 3 decimal places)?
+
+```{r q12}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- $P(X < 100) =$ ___
+
+## Question 13 (4 pts)
+At the 2004 Olympics, the fastest legal reaction time in the women's 100 m hurdles final was **112 ms**. Under the Normal model for auditory reaction times, what proportion of people react faster than 112 ms **without** committing a false start ($100 \le X < 112$)? Round to 3 decimal places.
+
+```{r q13}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- $P(100 \le X < 112) =$ ___
+
+## Question 14 (6 pts)
+Assuming Normal distributions, calculate the **fastest 10%** (10th percentile) and **slowest 10%** (90th percentile) reaction times for each stimulus type using `qnorm()` (rounded to 1 decimal place).
+
+```{r q14}
+# Your R code here
+```
+
+| Stimulus | Fastest 10% (10th Percentile, ms) | Slowest 10% (90th Percentile, ms) |
+|---|---:|---:|
+| Auditory | | |
+| Visual | | |
+
+## Question 15 (3 pts)
+Compare your Normal-model 10th percentile for **visual** reaction times (Question 14) to the **empirical** 10th percentile (`quantile(vis$ResponseTime, 0.10)`). Comment on the size of the difference and what it implies about the Normality assumption.
+
+```{r q15}
+# Your R code here
+```
+
+**Your Written Answer:**  
+*[Write your comparison here]*
+
+---
+
+# Part D: Critique the AI Analysis — 14 pts
+
+A student asked an AI assistant to (1) find the probability of a ship of type `E3` having **at least 2 incidents** in 10 years, and (2) find the **slowest 10%** threshold for auditory reaction times. The AI produced:
+
+```r
+# AI-generated code
+rate_e3 <- ship$incidents[ship$type == "E3"] / ship$service[ship$type == "E3"]
+p_ge2_ai <- 1 - ppois(2, lambda = rate_e3 * 10)
+
+aud_mean <- mean(aud$ResponseTime)
+aud_sd   <- sd(aud$ResponseTime)
+slowest_10_ai <- qnorm(0.10, mean = aud_mean, sd = aud_sd)
+c(p_ge2_ai = p_ge2_ai, slowest_10_ai = slowest_10_ai)
+```
+
+> **AI-Generated Conclusion:**  
+> *"For ship type E3, multiplying the rate by 10 years gives the 10-year expected count, and `1 - ppois(2, lambda)` gives the probability of at least 2 incidents. For auditory stimuli, `qnorm(0.10, mean, sd)` gives the cutoff for the slowest 10% of reaction times."*
+
+The AI's code runs in R **without an error message**, yet it contains **three critical errors**.
+
+## Question 16 (6 pts)
+Identify and explain **three distinct errors** in the AI's code above:
+1. **Unit-mismatch error (`rate_e3 * 10`):** What are the time units of `ship$service`, and why is multiplying by `10` wrong for a 10-year period?
+2. **Discrete upper-tail error (`1 - ppois(2, ...)`):** Why does `1 - ppois(2, lambda)` understate $P(X \ge 2)$?
+3. **Direction / quantile error (`qnorm(0.10, ...)`):** Why does `qnorm(0.10, ...)` give the **fastest** 10% of reaction times rather than the **slowest** 10%?
+
+**Your Written Answer:**  
+1.  
+2.  
+3.  
+
+## Question 17 (4 pts)
+Write and run the **corrected** R code for both quantities.
+
+```{r q17}
+# Your corrected R code here
+```
+
+## Question 18 (4 pts)
+Write a **2–3 sentence corrected summary** reporting the accurate 10-year probability for ship type `E3` (3 decimal places) and the accurate slowest-10% cutoff for auditory reaction times (1 decimal place), noting why checking units and tail direction matters.
+
+**Your Written Answer:**  
+*[Write your corrected summary here]*
+
+---
+
+## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 2):*
+1. How do you decide whether a count problem calls for a **Binomial** distribution vs. a **Poisson** distribution?
+2. Why is $P(X = 112\text{ ms}) = 0$ for a continuous Normal variable, whereas $P(X = 7) > 0$ for a discrete Binomial variable?
+3. Explain the difference between what `pnorm(x, mean, sd)` returns vs. what `qnorm(p, mean, sd)` returns.

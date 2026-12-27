@@ -1,0 +1,215 @@
+---
+title: "Q SCI 381 — Assignment 1: Data Types, Summary Statistics & Distributions"
+author: "YOUR NAME HERE"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    toc: false
+    number_sections: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+## Instructions & Submission
+- **Data file:** Available in your UW JupyterHub RStudio `COURSE MATERIALS` directory (`BirdMove.csv`).
+- **Format:** Knit this document to **PDF** and submit to **Gradescope**. Make sure all code, R output, and plots are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
+- **Rounding:** Follow the rounding instructions in each part and always show the R code used to compute numeric answers.
+- **Total Points:** 66 points (Part A: 24 pts | Part B: 12 pts | Part C: 16 pts | Part D: 12 pts | AI Attribution: 2 pts).
+
+---
+
+## AI Attribution & Verification Note (2 pts)
+*Per course policy, AI tools are permitted on homework with attribution. In 1–2 sentences below, state which AI tool(s) you used (if any), what you used them for (e.g., debugging R syntax, formatting plots), and how you verified that the statistical methods and answers are correct. If you did not use AI, simply write "No AI tools used."*
+
+**Your Attribution Note:**  
+*[Write your 1–2 sentence note here]*
+
+---
+
+# Part A: Rhinoceros Auklet Travel Distances (Data Types & Variability) — 24 pts
+
+We will use `BirdMove.csv`, which records daily total flight distances (km) made by three Rhinoceros Auklets fitted with GPS trackers on Protection Island (a seabird colony in the Salish Sea). Each row is one day, with columns `date`, `BirdID_1`, `BirdID_2`, and `BirdID_3`.
+
+Run the setup chunk below to load the data and preview the first few rows:
+
+```{r part-a-setup}
+BirdMove <- read.csv("BirdMove.csv")
+head(BirdMove)
+```
+
+## Question 1a (4 pts)
+Based on the study description and dataset, is daily travel distance a **quantitative** or **qualitative** variable, and what **level of measurement** (nominal, ordinal, interval, or ratio) does it belong to? Explain why.
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+## Question 1b (3 pts)
+Separately for each of the three birds, find the shortest daily travel distance (**minimum**).
+
+```{r q1b}
+# Your R code here
+```
+
+## Question 1c (3 pts)
+Separately for each of the three birds, find the longest daily travel distance (**maximum**).
+
+```{r q1c}
+# Your R code here
+```
+
+## Question 1d (3 pts)
+Calculate the **range** ($\text{max} - \text{min}$) of daily travel distances for each bird.
+
+```{r q1d}
+# Your R code here
+```
+
+## Question 1e (9 pts)
+For each bird, calculate the **mean**, **standard deviation**, and **coefficient of variation** ($CV = \frac{s}{\bar{x}} \times 100\%$) of daily travel distance (rounded to 2 decimal places), and fill in the summary table below.
+
+```{r q1e}
+# Your R code here
+```
+
+| Bird | Min (km) | Max (km) | Range (km) | Mean (km) | SD (km) | CV (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| `BirdID_1` | | | | | | |
+| `BirdID_2` | | | | | | |
+| `BirdID_3` | | | | | | |
+
+## Question 1f (2 pts)
+Using your summary table from Question 1e, which bird had the **most variable** travel distances relative to its mean? Briefly note why **CV** is more informative than raw SD when comparing birds that travel different average distances.
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+---
+
+# Part B: Movement Patterns Through Time — 12 pts
+
+By default, R reads the `date` column as plain text. Run the chunk below to convert `date` into a proper `Date` object (`YYYY-MM-DD`):
+
+```{r part-b-setup}
+BirdMove$date <- as.Date(BirdMove$date, format = "%d/%m/%Y")
+head(BirdMove)
+```
+
+## Question 2a (6 pts)
+Create a line graph (`type = "l"`) of daily travel distance through time for `BirdID_2` (`date` on the $x$-axis, `BirdID_2` on the $y$-axis):
+- Label the $x$-axis `"Date"` and the $y$-axis `"Daily travel distance (km)"`
+- Set `ylim = c(0, 250)` and `lwd = 2`
+- Add a descriptive title followed by your name in parentheses
+
+```{r q2a}
+# Your R code here
+```
+
+## Question 2b (4 pts)
+Overlay `BirdID_3` onto the same plot using `lines()` with a distinct color and `lwd = 2`, and add a `legend()` identifying both birds.
+
+```{r q2b}
+# Your R code here
+```
+
+## Question 2c (2 pts)
+Compare the temporal movement patterns of `BirdID_2` and `BirdID_3`. Describe the major ecological or behavioral differences you observe (including the magnitude of typical daily foraging distances in km).
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+---
+
+# Part C: Frequency Distribution & Histogram (`BirdID_1`) — 16 pts
+
+Sturges' Rule for class (bin) width is:
+$$\text{Bin width} = \frac{x_{\max} - x_{\min}}{1 + 1.44 \times \ln(n)}$$
+
+## Question 3a (4 pts)
+Use Sturges' Rule in R (`nrow()` for $n$ and `log()` for $\ln$) to calculate the bin width for `BirdID_1`, rounded to the nearest whole km.
+
+```{r q3a}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- Bin width (rounded to nearest whole km) $=$ ___ km
+
+## Question 3b (5 pts)
+Using your rounded class width from Question 3a (starting at a lower limit of `0`), compute the frequency distribution of `BirdID_1` travel distances and verify that all frequencies sum to `nrow(BirdMove)`. Populate the table below.
+
+```{r q3b}
+# Your R code here
+```
+
+| Class Lower Limit (km) | Class Upper Limit (km) | Class Midpoint (km) | Frequency |
+|---:|---:|---:|---:|
+| 0 | | | |
+| | | | |
+
+*(Add or remove rows as needed so the frequencies sum to $n$.)*
+
+## Question 3c (4 pts)
+Create a histogram of `BirdID_1` daily travel distances using `hist()`, with clear axis labels (including units) and a descriptive title including your name.
+
+```{r q3c}
+# Your R code here
+```
+
+## Question 3d (3 pts)
+Based on your frequency distribution and histogram, is the distribution of `BirdID_1` daily travel distances **symmetric**, **uniform**, **left-skewed**, or **right-skewed**? Justify your answer using specific visual and numerical features (e.g., tail direction, mean vs. typical values).
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+---
+
+# Part D: Critique the AI Analysis — 12 pts
+
+A student asked an AI assistant to summarize overall daily movement across the `BirdMove` dataset and check whether `BirdID_3` and `BirdID_2` have the same variability. The AI produced the following R code and conclusion:
+
+```r
+# AI-generated code
+mean_all <- mean(c(BirdMove$BirdID_1, BirdMove$BirdID_2, BirdMove$BirdID_3))
+sd_3 <- sd(BirdMove$BirdID_3)
+sd_2 <- sd(BirdMove$BirdID_2)
+c(mean_all = mean_all, sd_3 = sd_3, sd_2 = sd_2)
+```
+
+> **AI-Generated Conclusion:**  
+> *"Across 432 independent Rhinoceros Auklets, the average daily flight distance is about 56.1 km. Because `BirdID_3` has a larger standard deviation than `BirdID_2`, `BirdID_3` is automatically more variable relative to its mean. Also, because daily travel distance can be 0 km, it is an interval-scale variable rather than a ratio-scale variable."*
+
+The AI's code runs in R **without an error message**, yet the conclusion contains three serious statistical errors.
+
+## Question 4 (6 pts)
+Identify and explain **three distinct statistical flaws** in the AI's reasoning above:
+1. **Sample size / independence flaw:** Why is it wrong to describe `c(BirdID_1, BirdID_2, BirdID_3)` as *"432 independent Rhinoceros Auklets"*?
+2. **Variability comparison flaw:** Why doesn't a larger raw standard deviation automatically mean higher *relative* variability (and what metric should be used instead)?
+3. **Measurement scale flaw:** Why is daily travel distance (km) a **ratio** variable rather than an **interval** variable?
+
+**Your Written Answer:**  
+1.  
+2.  
+3.  
+
+## Question 5 (3 pts)
+Write and run R code that correctly computes both the **mean**, **SD**, and **CV (%)** for `BirdID_3` and `BirdID_2` side-by-side so the comparison is transparent.
+
+```{r q5}
+# Your corrected R code here
+```
+
+## Question 6 (3 pts)
+Rewrite the AI's conclusion in **2–3 statistically accurate sentences** describing the actual sample structure (3 tagged birds tracked over 144 days) and accurately comparing `BirdID_3` and `BirdID_2`.
+
+**Your Written Answer:**  
+*[Write your corrected conclusion here]*
+
+---
+
+## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 1):*
+1. What distinguishes an **interval** variable (like temperature in °C) from a **ratio** variable (like flight distance in km)?
+2. Why might two groups have the **same standard deviation** yet very different **coefficients of variation (CV)**?
+3. If a histogram has a long tail extending toward higher values (right-skewed), is the **mean** typically greater than or less than the **median**, and why?

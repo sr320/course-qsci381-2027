@@ -1,0 +1,208 @@
+---
+title: "Q SCI 381 — Assignment 8: Chi-Square Tests (Goodness-of-Fit & Independence)"
+author: "YOUR NAME HERE"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    toc: false
+    number_sections: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+## Instructions & Submission
+- **Data file:** Available in your UW JupyterHub RStudio `COURSE MATERIALS` directory (`seabird_mortality.csv`).
+- **Format:** Knit this document to **PDF** and submit to **Gradescope**. Make sure all code, R output, and plots are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
+- **Rounding:** Follow the rounding instructions in each part and always show the R code used to compute numeric answers.
+- **Total Points:** 60 points (Part A: 20 pts | Part B: 24 pts | Part C: 14 pts | AI Attribution: 2 pts; plus optional 5-pt Course Evaluation bonus).
+
+---
+
+## AI Attribution & Verification Note (2 pts)
+*Per course policy, AI tools are permitted on homework with attribution. In 1–2 sentences below, state which AI tool(s) you used (if any), what you used them for (e.g., debugging R syntax, checking $\chi^2$ tables), and how you verified that the statistical methods and answers are correct. If you did not use AI, simply write "No AI tools used."*
+
+**Your Attribution Note:**  
+*[Write your 1–2 sentence note here]*
+
+---
+
+## Optional Bonus: Course Evaluation (+5 pts)
+*Your feedback helps us improve Q SCI 381 for future quarters. Once you have submitted your UW Course Evaluation, indicate completion below for 5 bonus points:*
+
+- **Did you complete the course evaluation?** *(Write "Yes" or "No")*: ___
+
+---
+
+# Part A: Fatal Black Bear Attacks ($\chi^2$ Goodness-of-Fit Test) — 20 pts
+
+On your way to a trailhead in bear country, a logger tells you that **50%** of fatal black bear attacks are committed by mother bears defending their cubs, while the remaining attacks are equally split between lone males (**25%**) and lone females (**25%**). Checking historical records of fatal black bear attacks in North America since 1900, you find:
+
+| Type of Black Bear | Documented Fatal Attacks | Expected Proportion ($p_0$) |
+|---|---:|---:|
+| Male | 55 | 0.25 |
+| Female | 3 | 0.25 |
+| Female with Cubs | 5 | 0.50 |
+
+```{r part-a-setup}
+attacks <- c(Male = 55, Female = 3, Female_with_Cubs = 5)
+expected_props <- c(0.25, 0.25, 0.50)
+attacks
+```
+
+## Question 1 (3 pts)
+What statistical test is appropriate to evaluate the logger's claim? Write out the null ($H_0$) and alternative ($H_a$) hypotheses in words and mathematically.
+
+**Your Written Answer:**  
+- Test:  
+- $H_0$:  
+- $H_a$:
+
+## Question 2 (4 pts)
+Calculate and report the **expected frequencies** ($E_i = n p_i$) under the logger's claimed proportions (rounded to 2 decimal places).
+
+```{r q2}
+# Your R code here
+```
+
+| Type of Black Bear | Observed ($O$) | Expected ($E$) |
+|---|---:|---:|
+| Male | 55 | |
+| Female | 3 | |
+| Female with Cubs | 5 | |
+
+## Question 3 (2 pts)
+Based on your expected frequencies in Question 2, do these data meet the requirements for running the $\chi^2$ test from Question 1 (specifically checking whether all $E_i \ge 5$, even though two *observed* counts are below 5)? Explain clearly.
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+## Question 4 (4 pts)
+Calculate the **$\chi^2$ test statistic** ($\sum \frac{(O_i - E_i)^2}{E_i}$) in R (rounded to 2 decimal places).
+
+```{r q4}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- $\chi^2 =$ ___
+
+## Question 5 (4 pts)
+Test $H_0$ at $\alpha = 0.01$. Show your R code (`qchisq()` and `pchisq()` or `chisq.test()`) and report the degrees of freedom ($df$), critical value ($\chi^2_{\text{crit}}$), $p$-value, and statistical decision.
+
+```{r q5}
+# Your R code here
+```
+
+**Summary of test results:**  
+- $df =$ ___, $\chi^2_{\text{crit}} =$ ___, $p$-value $=$ ___  
+- Decision at $\alpha = 0.01$:
+
+## Question 6 (3 pts)
+Write a concise 2–3 sentence biological/safety interpretation of your result. Which bear category accounts for the vast majority of documented fatal attacks, and how large is the practical discrepancy between the logger's folklore and the actual percentages?
+
+**Your Written Answer:**  
+*[Write your interpretation here]*
+
+---
+
+# Part B: Pacific Ocean Warming & Seabird Mortality ($\chi^2$ Test of Independence) — 24 pts
+
+In 2014, the Northeast Pacific shifted from a cooler ocean regime (`2007–2009`, `"cold"`) to a warm marine heatwave regime (`2014–2016`, `"warm"`), altering the quality and quantity of seabird prey (forage fish and krill). Each row in `seabird_mortality.csv` is a dead seabird recovered on a southern Washington beach, with taxonomic group (`bird.id`) and temperature regime (`temp.regime`).
+
+```{r part-b-setup}
+birds <- read.csv("seabird_mortality.csv")
+head(birds)
+```
+
+## Question 7 (4 pts)
+Create a contingency table using `table(birds$temp.regime, birds$bird.id)` with rows corresponding to temperature regime (`cold`, `warm`) and columns corresponding to `bird.id`. Display the table (with row and column totals via `addmargins()`).
+
+```{r q7}
+# Your R code here
+```
+
+## Question 8 (2 pts)
+Upon inspecting the contingency table (and optionally row proportions via `prop.table(..., margin = 1)`), what is your initial ecological impression of how seabird mortality composition differed between the cold and warm regimes?
+
+**Your Written Answer:**  
+*[Write your initial impression here]*
+
+## Question 9 (6 pts)
+Calculate the row sums, column sums, and the full table of **expected frequencies** ($E_{ij} = \frac{\text{RowTotal}_i \times \text{ColTotal}_j}{N}$) under the null hypothesis that taxonomic composition is independent of temperature regime. Print the expected table rounded to 1 decimal place.
+
+```{r q9}
+# Your R code here
+```
+
+## Question 10 (4 pts)
+Name the appropriate statistical test for these data, state its requirements (including expected cell counts), and verify using your Question 9 table whether the dataset meets all requirements.
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+## Question 11 (6 pts)
+Run the $\chi^2$ test of independence at $\alpha = 0.01$. Show your R code and report the degrees of freedom ($df = (r-1)(c-1)$), $\chi^2$ test statistic, critical value ($\chi^2_{\text{crit}}$), and $p$-value.
+
+```{r q11}
+# Your R code here
+```
+
+**Summary of test results:**  
+- $df =$ ___, $\chi^2 =$ ___, $\chi^2_{\text{crit}} =$ ___, $p$-value $=$ ___
+
+## Question 12 (2 pts)
+Based on Question 11, state your decision at $\alpha = 0.01$ and briefly explain what it means ecologically for seabird mortality during warm vs. cold ocean regimes (citing the specific taxa that shifted most dramatically).
+
+**Your Written Answer:**  
+*[Write your conclusion here]*
+
+---
+
+# Part C: Critique the AI Analysis — 14 pts
+
+A student asked an AI assistant to run the Part A goodness-of-fit test on `attacks` and interpret it. The AI produced:
+
+```r
+# AI-generated code
+chisq_ai <- chisq.test(attacks)
+chisq_ai
+```
+
+> **AI-Generated Conclusion:**  
+> *"We ran `chisq.test(attacks)` in R, which gave $\chi^2 = 82.67$ ($p < 0.001$). However, because two of the observed counts (3 and 5) are 5 or less, the $\chi^2$ assumption is violated and the test is invalid. Furthermore, if we had failed to reject $H_0$, that would mean the logger's 50/25/25 claim is proven correct."*
+
+The AI's code runs in R **without an error message**, yet both the code and conclusion contain **three serious statistical flaws**.
+
+## Question 13 (6 pts)
+Identify and explain **three distinct statistical flaws** above:
+1. **Default null proportions flaw:** What null proportions did `chisq.test(attacks)` test when `p = ...` was omitted, and why does that NOT test the logger's 25%/25%/50% claim?
+2. **Expected vs. observed count flaw:** Why is the AI's claim about *"observed counts (3 and 5) violating the $\chi^2$ assumption"* wrong? Which counts actually need to be $\ge 5$?
+3. **Direction & proof flaw:** Even with a correct test, why can we **never** "prove" $H_0$ when failing to reject, and why is a $\chi^2$ goodness-of-fit test always **right-tailed**?
+
+**Your Written Answer:**  
+1.  
+2.  
+3.  
+
+## Question 14 (4 pts)
+Write and run the **corrected** R code (`chisq.test(attacks, p = c(0.25, 0.25, 0.50))`) and print the expected counts (`$expected`) and standardized residuals (`$stdres`) to show which category contributed most to $\chi^2$.
+
+```{r q14}
+# Your corrected R code here
+```
+
+## Question 15 (4 pts)
+Rewrite the AI's conclusion as **2–3 accurate sentences** comparing the observed vs. expected attack percentages and correctly stating why the $\chi^2$ assumptions are satisfied.
+
+**Your Written Answer:**  
+*[Write your corrected conclusion here]*
+
+---
+
+## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for the Final Exam):*
+1. How do the **degrees of freedom ($df$)** differ between a $\chi^2$ **Goodness-of-Fit** test and a $\chi^2$ **Test of Independence**?
+2. Why is the $\chi^2$ test statistic always $\ge 0$, and what does a value of $\chi^2 = 0$ mean?
+3. Suppose two cells in a contingency table have **observed** count `0`, but all **expected** counts are $\ge 8$. Is the $\chi^2$ test still valid? Why or why not?

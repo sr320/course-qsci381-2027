@@ -1,0 +1,289 @@
+---
+title: "Q SCI 381 — Assignment 7: Two-Sample Tests & Analysis of Variance"
+author: "YOUR NAME HERE"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    toc: false
+    number_sections: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+## Instructions & Submission
+- **Data files:** Available in your UW JupyterHub RStudio `COURSE MATERIALS` directory (`FlightResponse.csv`, `north_carolina_births.csv`, `cuckoo_eggs.csv`).
+- **Format:** Knit this document to **PDF** and submit to **Gradescope**. Make sure all code, R output, and plots are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
+- **Rounding:** Follow the rounding instructions in each part and always show the R code used to compute numeric answers.
+- **Total Points:** 80 points (Part A: 18 pts | Part B: 24 pts | Part C: 22 pts | Part D: 14 pts | AI Attribution: 2 pts).
+
+---
+
+## AI Attribution & Verification Note (2 pts)
+*Per course policy, AI tools are permitted on homework with attribution. In 1–2 sentences below, state which AI tool(s) you used (if any), what you used them for (e.g., debugging R syntax, formatting plots), and how you verified that the statistical methods and answers are correct. If you did not use AI, simply write "No AI tools used."*
+
+**Your Attribution Note:**  
+*[Write your 1–2 sentence note here]*
+
+---
+
+# Part A: Pacific Brant Overflights (Two-Sample $z$-Test for Proportions) — 18 pts
+
+A 1994 study investigated the effects of helicopter overflights on the behavior of Pacific Brant (a small migratory goose). Each row in `FlightResponse.csv` represents a flock of Brant observed during one overflight:
+- `Obs.ID`: Flock identifier
+- `AltCat`: Overflight altitude category (`"low"` or `"high"`)
+- `Flight`: Binary indicator of whether the flock took flight (`1`) or stayed (`0`)
+
+Run the setup chunk below to load the data and create the two altitude subsets:
+
+```{r part-a-setup}
+FlightResponse <- read.csv("FlightResponse.csv")
+low.df  <- FlightResponse[FlightResponse$AltCat == "low", ]
+high.df <- FlightResponse[FlightResponse$AltCat == "high", ]
+```
+
+## Question 1 (3 pts)
+For both `low` and `high` overflights, calculate and report (rounded to 3 decimal places):
+1. Sample size ($n$)
+2. Number of overflights that caused Brant to take flight ($x$)
+3. Proportion of overflights that caused Brant to take flight ($\hat{p}$)
+
+```{r q1}
+# Your R code here
+```
+
+**Summary of results:**  
+- Low altitude: $n_l =$ ___, $x_l =$ ___, $\hat{p}_l =$ ___  
+- High altitude: $n_h =$ ___, $x_h =$ ___, $\hat{p}_h =$ ___
+
+## Question 2 (3 pts)
+A researcher claims that the probability of disturbance is **no different** between high and low overflights. Write out the null ($H_0$) and alternative ($H_a$) hypotheses both in words and mathematically (using $p_h$ and $p_l$), and clearly indicate which hypothesis represents the researcher's claim.
+
+**Your Written Answer:**  
+- $H_0$:  
+- $H_a$:  
+- Claim:  
+
+## Question 3 (3 pts)
+Evaluate the conditions required to apply a two-sample $z$-test for proportions to these hypotheses. Show your verification calculations in R and state clearly whether the dataset meets the criteria.
+
+```{r q3}
+# Your R code here
+```
+
+**Your Written Answer:**  
+*[State whether conditions are met and why]*
+
+## Question 4 (6 pts)
+Perform a two-sample $z$-test of your hypotheses from Question 2 at $\alpha = 0.01$. Show your R code and report all values rounded to 3 decimal places:
+- Direction of test (left-, right-, or two-tailed)
+- Difference in sample proportions ($\hat{p}_h - \hat{p}_l$)
+- Pooled proportion ($\bar{p}$) and standard error ($SE$)
+- Standardized test statistic ($z$)
+- Critical value(s) for $\alpha = 0.01$
+- $p$-value
+
+```{r q4}
+# Your R code here
+```
+
+**Summary of test results:**  
+- Test type:  
+- $\hat{p}_h - \hat{p}_l =$ ___, $\bar{p} =$ ___, $SE =$ ___  
+- $z =$ ___, Critical region: ___, $p$-value $=$ ___
+
+## Question 5 (3 pts)
+Based on Question 4, state your statistical decision (reject or fail to reject $H_0$) and write a concise 2-sentence biological conclusion about how helicopter altitude affects Pacific Brant disturbance, citing the observed proportions.
+
+**Your Written Answer:**  
+*[Write your conclusion here]*
+
+---
+
+# Part B: North Carolina Birth Weights ($F$-Test & Two-Sample $t$-Test) — 24 pts
+
+The `north_carolina_births.csv` dataset contains a random sample of births in North Carolina in 2001. We will compare birth weights (`weight`, in pounds) between full-term babies born to smoking vs. non-smoking mothers.
+
+```{r part-b-setup}
+births    <- read.csv("north_carolina_births.csv")
+smoker    <- births[births$habit == "smoker"    & births$premie == "full term", ]
+nonsmoker <- births[births$habit == "nonsmoker" & births$premie == "full term", ]
+```
+
+## Question 6 (4 pts)
+Plot histograms of `weight` (lbs) for both `smoker` and `nonsmoker` groups using `breaks = seq(from = 3, to = 12, by = 0.25)`, with clear axis labels and titles. Based on the histograms, do birth weights appear approximately normally distributed in each group?
+
+```{r q6}
+# Your R code here
+```
+
+**Your Written Answer:**  
+*[Assess normality based on the histograms]*
+
+## Question 7 (3 pts)
+Calculate and report the sample size ($n$), mean, and standard deviation of birth weight for both groups (rounded to 1 decimal place).
+
+```{r q7}
+# Your R code here
+```
+
+**Summary of results:**  
+- Smokers: $n =$ ___, mean $=$ ___ lbs, SD $=$ ___ lbs  
+- Non-smokers: $n =$ ___, mean $=$ ___ lbs, SD $=$ ___ lbs  
+
+## Question 8 (6 pts)
+Test whether the variances in birth weight differ between non-smoking and smoking mothers using an $F$-test at $\alpha = 0.10$ ($H_0: \sigma^2_{\text{non}} = \sigma^2_{\text{smk}}$ vs. $H_a: \sigma^2_{\text{non}} \neq \sigma^2_{\text{smk}}$). Put the **non-smoker variance in the numerator** and the **smoker variance in the denominator**. Report the $F$ test statistic, numerator and denominator degrees of freedom, critical region(s), and your decision (rounded to 2 decimal places).
+
+```{r q8}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- $F =$ ___, $df_1 =$ ___, $df_2 =$ ___, Critical region: ___  
+- Decision at $\alpha = 0.10$:  
+
+## Question 9 (2 pts)
+Researchers claim that full-term birth weights are **lower** for babies of smoking mothers than non-smoking mothers. Write out $H_0$ and $H_a$ (in words and mathematically) and indicate which represents the claim.
+
+**Your Written Answer:**  
+- $H_0$:  
+- $H_a$:  
+- Claim:  
+
+## Question 10 (6 pts)
+Assuming equal variances between groups, perform a two-sample $t$-test of your hypotheses from Question 9 at $\alpha = 0.01$. Show your R code and report (rounded to 3 decimal places):
+- Direction of test
+- Difference in sample means
+- Pooled standard error ($SE$)
+- Standardized $t$ test statistic
+- Degrees of freedom ($df$)
+- $p$-value
+
+```{r q10}
+# Your R code here
+```
+
+**Summary of test results:**  
+- Test type:  
+- Difference in means $=$ ___ lbs, $SE =$ ___  
+- $t =$ ___, $df =$ ___, $p$-value $=$ ___
+
+## Question 11 (3 pts)
+State your statistical decision at $\alpha = 0.01$ and write a clear conclusion about maternal smoking and birth weight. **In addition to statistical significance, comment on the practical/clinical magnitude of the difference** (in pounds or ounces)—is the effect size meaningful?
+
+**Your Written Answer:**  
+*[Write your conclusion and comment on practical significance here]*
+
+---
+
+# Part C: Cuckoo Egg Lengths (One-Way ANOVA) — 22 pts
+
+Cuckoos are brood parasites that lay their eggs in the nests of other (host) bird species. The `cuckoo_eggs.csv` dataset records the length (`Length`, in mm) of cuckoo eggs found in the nests of six host species (`Bird`).
+
+```{r part-c-setup}
+cuckoo <- read.csv("cuckoo_eggs.csv")
+```
+
+## Question 12 (4 pts)
+Create a box-and-whisker plot of cuckoo egg length ($y$-axis) by host bird species ($x$-axis), with clear axis labels and a meaningful title.
+
+```{r q12}
+# Your R code here
+```
+
+## Question 13 (6 pts)
+Use R (e.g., `tapply()`) to calculate the sample size, mean, and standard deviation of egg length for each host species and for all eggs combined (rounded to 2 decimal places), then fill in the table below.
+
+```{r q13}
+# Your R code here
+```
+
+| Host Species | Sample Size ($n$) | Mean Length (mm) | SD (mm) |
+|---|---:|---:|---:|
+| Hedge Sparrow (`hedge_sparrow`) | | | |
+| Meadow Pipit (`mdw_pippit`) | | | |
+| Robin (`robin`) | | | |
+| Tree Pipit (`tree_pippit`) | | | |
+| Wagtail (`wagtail`) | | | |
+| Wren (`wren`) | | | |
+| **ALL** | | | |
+
+## Question 14 (2 pts)
+State the null ($H_0$) and alternative ($H_a$) hypotheses for a one-way ANOVA testing whether mean cuckoo egg length differs among host bird species.
+
+**Your Written Answer:**  
+- $H_0$:  
+- $H_a$:  
+
+## Question 15 (8 pts)
+Run a one-way ANOVA in R (`aov()` and `summary()`) at $\alpha = 0.05$, calculate the critical $F$ value (`qf()`), fill in the ANOVA table below (rounded to 3 decimal places), and state your decision.
+
+```{r q15}
+# Your R code here
+```
+
+| Source of Variation | $df$ | Sum of Squares ($SS$) | Mean Square ($MS$) | $F$ Statistic | $F_{\text{crit}}$ ($\alpha=0.05$) | $p$-value |
+|---|---:|---:|---:|---:|---:|---:|
+| Between species | | | | | | |
+| Within species (Residuals) | | | | — | — | — |
+| **Total** | | | — | — | — | — |
+
+**Decision at $\alpha = 0.05$:**  
+*[Reject or fail to reject $H_0$ and why]*
+
+## Question 16 (2 pts)
+Based on your boxplot (Question 12) and summary table (Question 13), which host species appears to be driving the significant ANOVA result, and in which direction?
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+---
+
+# Part D: Critique the AI Analysis — 14 pts
+
+A student asked an AI assistant to compare cuckoo egg lengths between **Tree Pipit** (`tree_pippit`, $n = 15$) and **Wren** (`wren`, $n = 15$) nests in `cuckoo_eggs.csv` and interpret what it means for the dataset. The AI produced the following R code and summary:
+
+```r
+# AI-generated code
+tp <- cuckoo$Length[cuckoo$Bird == "tree_pippit"]
+wr <- cuckoo$Length[cuckoo$Bird == "wren"]
+t.test(tp, wr, paired = TRUE)
+```
+
+> **AI-Generated Conclusion:**  
+> *"We ran a paired $t$-test comparing cuckoo eggs in Tree Pipit and Wren nests ($p < 0.001$). Because $p < 0.001$, there is less than a 0.1% probability that the null hypothesis is true. This proves that all six host species have significantly different egg lengths and that cuckoos intentionally shrink their eggs when laying in wren nests."*
+
+The AI's code runs in R **without an error message**, yet both the code and the conclusion contain serious statistical flaws.
+
+## Question 17 (6 pts)
+Identify and explain **three distinct statistical flaws** in the AI's code and/or conclusion above:
+1. **Experimental design / R code flaw** (why is `paired = TRUE` invalid here, even though R ran without error?)
+2. **Scope / multiple-testing flaw** (why can't this single pairwise test support the claim about *"all six host species"*, and what is the risk of running separate unadjusted pairwise $t$-tests across all 6 species?)
+3. **Inference / interpretation flaw** (identify what is wrong with the AI's interpretation of $p < 0.001$ and its use of the word *"proves"* / causal claim).
+
+**Your Written Answer:**  
+1.  
+2.  
+3.  
+
+## Question 18 (4 pts)
+Write and run the **corrected** R code to compare `tree_pippit` vs. `wren` egg lengths (using an independent two-sample $t$-test, checking or noting variance assumptions), and also compute the mean difference in mm.
+
+```{r q18}
+# Your corrected R code here
+```
+
+## Question 19 (4 pts)
+Rewrite the AI's conclusion as a **2–3 sentence, statistically accurate biological conclusion** comparing Tree Pipit and Wren host nests (report the mean difference in mm, test result, and avoid overclaiming causation or misinterpreting the $p$-value).
+
+**Your Written Answer:**  
+*[Write your corrected conclusion here]*
+
+---
+
+## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 3 & the Final):*
+1. When do you use a **two-sample $z$-test for proportions** vs. a **two-sample $t$-test for means** vs. a **one-way ANOVA**?
+2. Why does R allow `t.test(x, y, paired = TRUE)` whenever `length(x) == length(y)`, and what real-world study feature is actually required for a paired test?
+3. If an ANOVA yields $p = 0.0002$, what *can* you conclude—and what can you **not** yet conclude without a follow-up look at the groups?

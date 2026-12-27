@@ -1,0 +1,252 @@
+---
+title: "Q SCI 381 — Assignment 2: Descriptive Statistics, Empirical Rule & Probability"
+author: "YOUR NAME HERE"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    toc: false
+    number_sections: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+## Instructions & Submission
+- **Data files:** Available in your UW JupyterHub RStudio `COURSE MATERIALS` directory (`anesthetic.csv`, `QSCI381Eyes.csv`).
+- **Format:** Knit this document to **PDF** and submit to **Gradescope**. Make sure all code, R output, and plots are visible immediately below each question, and write prose answers in regular text (not inside R code comments).
+- **Rounding:** Follow the rounding instructions in each part and always show the R code used to compute numeric answers.
+- **Total Points:** 100 points (Part A: 60 pts | Part B: 24 pts | Part C: 14 pts | AI Attribution: 2 pts).
+
+---
+
+## AI Attribution & Verification Note (2 pts)
+*Per course policy, AI tools are permitted on homework with attribution. In 1–2 sentences below, state which AI tool(s) you used (if any), what you used them for (e.g., debugging R syntax, formatting plots), and how you verified that the statistical methods and answers are correct. If you did not use AI, simply write "No AI tools used."*
+
+**Your Attribution Note:**  
+*[Write your 1–2 sentence note here]*
+
+---
+
+# Part A: Anesthetic Delivery Methods (Center, Spread & Empirical Rule) — 60 pts
+
+The `anesthetic.csv` dataset records 103 patients scheduled for an upper-extremity procedure. Patients were randomly assigned to receive two anesthetics (ropivacaine and mepivacaine) either simultaneously (**Mixture**, `group = 1`) or 5 minutes apart (**Sequential**, `group = 2`). The primary outcome is `onset_sensory`: time (in minutes) until the 4-nerve sensory block took full effect.
+
+Variables: `subject`, `group` (`1` = Mixture, `2` = Sequential), `gender` (`0` = Female, `1` = Male), `bmi`, `age` (years), `onset_sensory` (minutes).
+
+```{r part-a-setup}
+med.data <- read.csv("anesthetic.csv")
+mix <- med.data[med.data$group == 1, ]
+seq_grp <- med.data[med.data$group == 2, ]
+head(med.data)
+```
+
+## Question 1 (12 pts)
+For each treatment group, calculate the **sample size ($n$)**, **mean**, **median**, **minimum**, **maximum**, and **standard deviation** of `onset_sensory` (rounded to 1 decimal place) and fill in the table below.
+
+```{r q1}
+# Your R code here
+```
+
+| Statistic | Mixture (`group = 1`) | Sequential (`group = 2`) |
+|---|---:|---:|
+| Sample size ($n$) | | |
+| Mean (min) | | |
+| Median (min) | | |
+| Minimum (min) | | |
+| Maximum (min) | | |
+| Standard Deviation (min) | | |
+
+## Question 2 (4 pts)
+Calculate the **coefficient of variation ($CV$)** for each treatment group (rounded to 2 decimal places).
+
+```{r q2}
+# Your R code here
+```
+
+**Summary of results:**  
+- Mixture $CV =$ ___%  
+- Sequential $CV =$ ___%
+
+## Question 3 (6 pts)
+For each treatment group, calculate the lower quartile ($Q_1$), upper quartile ($Q_3$), interquartile range ($IQR$), lower decile (10th percentile), and upper decile (90th percentile), rounded to 1 decimal place.
+
+```{r q3}
+# Your R code here
+```
+
+| Quantile Metric | Mixture (`group = 1`) | Sequential (`group = 2`) |
+|---|---:|---:|
+| 10th Percentile (min) | | |
+| $Q_1$ (25th Percentile) | | |
+| $Q_3$ (75th Percentile) | | |
+| $IQR$ (min) | | |
+| 90th Percentile (min) | | |
+
+## Question 4 (8 pts)
+Which treatment group had the largest **$IQR$**? Compare and contrast this finding with the **coefficient of variation ($CV$)** result from Question 2—why can $IQR$ and $CV$ tell slightly different stories about spread? Also comment on the **practical clinical difference** in onset time (in minutes) between Mixture and Sequential delivery.
+
+**Your Written Answer:**  
+*[Write your comparison and clinical interpretation here]*
+
+## Question 5 (5 pts)
+Create a box-and-whisker plot of `onset_sensory` ($y$-axis) by treatment group ($x$-axis) using `boxplot()`, with clear axis labels (including units) and your name in the plot title.
+
+```{r q5}
+# Your R code here
+```
+
+## Question 6 (3 pts)
+Based on the mean vs. median response times (Question 1) and your boxplots (Question 5), is the distribution of `onset_sensory` symmetric, left-skewed, or right-skewed? Explain your reasoning.
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+## Question 7 (4 pts)
+Calculate the **$z$-scores** for a response time of **20 minutes** within each treatment group (using each group's own mean and SD, rounded to 2 decimal places). What do these $z$-scores tell you about how typical a 20-minute onset is under each protocol?
+
+```{r q7}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- Mixture $z =$ ___, Sequential $z =$ ___  
+- Interpretation:
+
+## Question 8 (6 pts)
+For each treatment group, calculate the **empirical proportion** of observations within $\pm 1\text{ SD}$ of the mean and within $\pm 2\text{ SD}$ of the mean (rounded to 3 decimal places).
+
+```{r q8}
+# Your R code here
+```
+
+| Interval | Mixture | Sequential | Empirical Rule Expected |
+|---|---:|---:|---:|
+| Within $\pm 1\text{ SD}$ | | | 0.680 |
+| Within $\pm 2\text{ SD}$ | | | 0.950 |
+
+## Question 9 (12 pts)
+Compare your observed proportions from Question 8 to the **Empirical Rule** expectations (68% and 95%). Note any discrepancies and explain *why* they occurred based on the shape/outliers of the distributions.
+
+**Your Written Answer:**  
+*[Write your explanation here]*
+
+---
+
+# Part B: Eye Dominance & Seating Location (Contingency Tables & Probability) — 24 pts
+
+The `QSCI381Eyes.csv` dataset records class survey responses on eye dominance (`eye`: `Right`/`Left`) and lecture-hall seating (`side`: `Left`/`Middle`/`Right`, `row`, `morning`).
+
+```{r part-b-setup}
+eyes <- read.csv("QSCI381Eyes.csv")
+head(eyes)
+```
+
+## Question 10 (8 pts)
+Construct a contingency table of **eye dominance** (rows: Left, Right) by **seating side** (columns: Left, Middle, Right) including row and column totals (using `table()` and `addmargins()`), and transcribe it into the Markdown table below.
+
+```{r q10}
+# Your R code here
+```
+
+| Eye Dominance | Left | Middle | Right | **Row Total** |
+|---|---:|---:|---:|---:|
+| Left | | | | |
+| Right | | | | |
+| **Column Total** | | | | |
+
+## Question 11 (8 pts)
+Calculate the empirical probabilities below (rounded to 3 decimal places):
+1. $P(\text{Left-eye dominant})$
+2. $P(\text{Right-eye dominant AND Middle})$
+3. $P(\text{Left-eye dominant} \mid \text{Left side of room})$
+4. $P(\text{Right-eye dominant OR Right side of room})$
+
+```{r q11}
+# Your R code here
+```
+
+**Summary of results:**  
+1. $P(\text{Left-eye}) =$ ___  
+2. $P(\text{Right-eye} \cap \text{Middle}) =$ ___  
+3. $P(\text{Left-eye} \mid \text{Left-side}) =$ ___  
+4. $P(\text{Right-eye} \cup \text{Right-side}) =$ ___
+
+## Question 12 (4 pts)
+Using $P(\text{Right-eye})$ and $P(\text{Left-side})$, calculate the **expected** joint probability $P(\text{Right-eye} \cap \text{Left-side})$ **assuming independence** via the Multiplication Rule (rounded to 3 decimal places).
+
+```{r q12}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- Expected $P(\text{Right-eye} \cap \text{Left-side}) =$ ___
+
+## Question 13 (2 pts)
+Calculate the **observed (empirical)** joint probability $P(\text{Right-eye} \cap \text{Left-side})$ directly from the table (rounded to 3 decimal places).
+
+```{r q13}
+# Your R code here
+```
+
+**Your Written Answer:**  
+- Observed $P(\text{Right-eye} \cap \text{Left-side}) =$ ___
+
+## Question 14 (2 pts)
+Compare your observed probability (Question 13) to the expected probability under independence (Question 12). Do eye dominance and seating side appear approximately independent? Briefly justify your answer.
+
+**Your Written Answer:**  
+*[Write your answer here]*
+
+---
+
+# Part C: Critique the AI Analysis — 14 pts
+
+A student asked an AI assistant to calculate the probability that a student in `QSCI381Eyes.csv` is **right-eye dominant OR sits on the right side**, and to check whether **left-eye dominance** depends on sitting on the **left side**. The AI wrote the following R code and explanation:
+
+```r
+# AI-generated code
+p_right_eye  <- mean(eyes$eye == "Right")
+p_right_side <- mean(eyes$side == "Right")
+p_or_ai      <- p_right_eye + p_right_side
+
+p_left_given_left_ai <- sum(eyes$eye == "Left" & eyes$side == "Left") / sum(eyes$eye == "Left")
+c(p_or_ai = p_or_ai, p_left_given_left_ai = p_left_given_left_ai)
+```
+
+> **AI-Generated Conclusion:**  
+> *"Using the Addition Rule, $P(\text{Right-eye OR Right-side}) = P(\text{Right-eye}) + P(\text{Right-side})$, which exceeds 0.90. Also, the probability that a student is left-eye dominant given they sat on the left side is `p_left_given_left_ai`. Because these two events aren't mutually exclusive, they cannot be independent."*
+
+The AI's code runs in R **without an error message**, yet both the code and reasoning contain three classic probability errors.
+
+## Question 15 (6 pts)
+Identify and explain **three distinct statistical flaws** in the AI's code and conclusion:
+1. **Addition Rule flaw:** What is wrong with `p_right_eye + p_right_side` (why does it double-count, and what can happen if you don't subtract the intersection)?
+2. **Conditional probability flaw:** What probability did `p_left_given_left_ai` *actually* compute instead of $P(\text{Left-eye} \mid \text{Left-side})$?
+3. **Conceptual flaw:** Explain why the AI's claim *"because these two events aren't mutually exclusive, they cannot be independent"* is **backwards** (in fact, two non-zero-probability mutually exclusive events can *never* be independent!).
+
+**Your Written Answer:**  
+1.  
+2.  
+3.  
+
+## Question 16 (4 pts)
+Write and run the **corrected** R code for both $P(\text{Right-eye} \cup \text{Right-side})$ and $P(\text{Left-eye} \mid \text{Left-side})$.
+
+```{r q16}
+# Your corrected R code here
+```
+
+## Question 17 (4 pts)
+Rewrite the AI's summary in **2–3 accurate sentences**, reporting the corrected probabilities (rounded to 3 decimal places) and clearly stating the difference between **mutually exclusive** and **independent** events.
+
+**Your Written Answer:**  
+*[Write your corrected summary here]*
+
+---
+
+## Exam-Readiness Self-Check (Ungraded — Try Without AI!)
+*Before submitting, test whether you can answer these in 2 minutes using only your handwritten Summary Sheet (great practice for Mid-term 1 & Mid-term 2):*
+1. When should you report **median and IQR** instead of **mean and SD**?
+2. Why does the **Empirical Rule** (68–95–99.7%) break down for heavily skewed distributions?
+3. Explain the difference between $P(A \mid B)$ and $P(B \mid A)$ using the eye-dominance contingency table.
